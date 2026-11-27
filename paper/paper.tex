@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{array,booktabs,longtable}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Hyp}{\operatorname{Hyp}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\lam}{\lambda}
+\newcommand{\Ly}{L_y}
+\newcommand{\Ln}{L_n}
+\newcommand{\Qz}{Q_0}
+\newcommand{\cbar}{\bar c_6}
+\newcommand{\Cbar}{\bar C}
+\newcommand{\ftag}[1]{\textup{[#1]}}
+
+\title{Class number one for positive definite binary quadratic forms\\
+by a derivative determinant, with a dated ledger of its ingredients}
+\author{Peter W. Murphy}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+\input{sections/00-abstract}
+\tableofcontents
+\input{sections/01-intro}
+\input{sections/02-statement}
+\input{sections/03-ledger}
+\input{sections/04-h1}
+\input{sections/05-h2}
+\input{sections/06-h3}
+\input{sections/07-h4}
+\input{sections/08-h5}
+\input{sections/09-h6}
+\input{sections/10-h7}
+\input{sections/11-h8}
+\input{sections/12-h9-glue}
+\input{sections/13-constants}
+\input{sections/14-certificates}
+\input{sections/15-lean}
+\appendix
+\input{sections/A-coarse}
+\input{sections/B-tags}
+\input{sections/C-record}
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+\bibitem{vD} R.~van Dijk, \emph{A proof Gauss might have found}, preprint, hexagon:2610.00568v1, 2026, \url{https://hexagonmath.org/2610.00568v1} (the address is the one its author posted in comment 698835 of \cite{Thread}, 27 October 2026; the copy read prints no date).
+\bibitem{vDfrob} R.~van Dijk, \emph{A Frobenius determinant proof of the non-existence of Landau--Siegel zeros}, preprint, hexagon:2610.00409v2 (2026), \url{https://hexagonmath.org/2610.00409v2} (so cited in \cite{vD}, its reference~[6]).
+\bibitem{Lagrange1773} Lagrange, \emph{Recherches d'arithm\'etique}, Nouveaux M\'emoires de l'Acad\'emie royale des sciences et belles-lettres (Berlin), ann\'ee 1773 (printed 1775), pp.~265--312 (end page by locator; ledger S1a, S1b, S1c).
+\bibitem{Euler1748} Euler, \emph{Introductio in analysin infinitorum}, tomus primus, Lausanne, 1748; Lib.~I cap.~VII, arts.~119, 122--123, pp.~88, 90, and pp.~72--74 (ledger S7a, S7f, S10a).
+\bibitem{Euclid} Euclid, \emph{Elementorum libri XV breviter demonstrati}, ed.\ Is.~Barrow, London, 1685, Liber VII, pp.~159--160 (ledger S8). Propositions IX.35, I.20 and I.47 are cited by number only: no page printing them is collected (ledger S3, S5b).
+\bibitem{Thread} T.~Tao, \emph{An experimental AI-math challenge: using tenth discriminant bounds to explore arguments ruling out Siegel zeroes}, What's new (blog), 20 October 2026, \url{https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/}, with its comment thread, read in a saved copy of 17 November 2026. Comments are cited by number; author and date as printed (all 2026): 698449 (Lior Silberman, 20 October), 698463 (bengreen, 20 October), 698476 (Kyle Pratt, 20 October), 698508 (Jacob Pescador, 21 October), 698559 (Terence Tao, 21 October), 698611 (bengreen, 22 October), 698615, 698649 and 698650 (twinheterodox, 22 October), 698625 (Kyle Pratt, 22 October), 698692 (Peter W Murphy, MD, 23 October), 698809 (twinheterodox, 26 October), 698892 (Stephen Chung, 28 October).
+\bibitem{Cramer1750} Cramer, \emph{Introduction \`a l'analyse des lignes courbes alg\'ebriques}, Gen\`eve, 1750, Appendice, pp.~657--660 (ledger S2a, S2c).
+\bibitem{Bezout1764} Bezout, \emph{Recherches sur le degr\'e des \'equations r\'esultantes de l'\'evanouissement des inconnues}, Histoire de l'Acad\'emie royale des sciences, ann\'ee 1764 (printed 1767), pp.~288--295 (ledger S2b, S2c).
+\bibitem{Vandermonde1772} Vandermonde, \emph{M\'emoire sur l'\'elimination}, Histoire de l'Acad\'emie royale des sciences, ann\'ee 1772, seconde partie, Paris, 1776, pp.~516--532 (ledger S2b).
+\bibitem{Laplace1772} [Laplace], \emph{Recherches sur le calcul int\'egral et sur le syst\`eme du monde}, Histoire de l'Acad\'emie royale des sciences, ann\'ee 1772, seconde partie, Paris, 1776, pp.~267--376; sect.~IV, pp.~294--304 (ledger S2b, S2c; the attribution of pp.~294--304 to Laplace is by locator, and p.~267, where the memoir opens, is not collected).
+\bibitem{Lagrange1772} Lagrange, \emph{Sur une nouvelle esp\`ece de calcul relatif \`a la diff\'erentiation \& \`a l'int\'egration des quantit\'es variables}, Nouveaux M\'emoires de l'Acad\'emie royale des sciences et belles-lettres (Berlin), ann\'ee 1772 (printed 1774), p.~185 (inferred, no folio printed; ledger S6a).
+\bibitem{Lagrange1768} Lagrange, \emph{Nouvelle m\'ethode pour r\'esoudre les probl\`emes ind\'etermin\'es en nombres entiers}, Histoire de l'Acad\'emie royale des sciences et belles-lettres (Berlin), ann\'ee 1768 (printed 1770), pp.~181--250 (end page by locator); Corollaire~5, art.~10, pp.~192--194 (ledger S9c).
+\bibitem{Bezout1779} Bezout, \emph{Th\'eorie g\'en\'erale des \'equations alg\'ebriques}, Paris, 1779, pp.~168--186 (ledger S2c).
+\bibitem{Euler1741} Euler, \emph{Theorematum quorundam ad numeros primos spectantium demonstratio} (E54), Commentarii academiae scientiarum imperialis Petropolitanae VIII (ad annum 1736), Petropoli, 1741, pp.~141--146 (ledger S4a; p.~141, the author line, is not collected).
+\bibitem{Euler1768} Euler, \emph{Institutionum calculi integralis volumen primum}, Petropoli, 1768, cap.~IV, art.~193, p.~123 (ledger S7b).
+\bibitem{Euler1770} Euler, \emph{Vollst\"andige Anleitung zur Algebra}, Zweyter Theil, St.~Petersburg, 1770, arts.~175--176, pp.~392--393 (ledger S5).
+\bibitem{Hudde1659} [Hudde], \emph{Epistola prima de reductione aequationum}, in Descartes, \emph{Geometria}, ed.\ F.~van Schooten, vol.~1, Amsterdam, 1659, pp.~433--435 (ledger S6b; the attribution to Hudde rests on a locator).
+\bibitem{Descartes1637} Descartes, \emph{La G\'eom\'etrie}, livre III, in \emph{Discours de la m\'ethode}, Leyde, 1637, p.~372 (ledger S9b).
+\bibitem{Legendre1798} Legendre, \emph{Essai sur la th\'eorie des nombres}, Paris, an VI (1798) (ledger S3; read as page images on the pages listed in \S\ref{sec:setting-rows}).
+\bibitem{Legendre1808} Legendre, \emph{Essai sur la th\'eorie des nombres}, seconde \'edition, Paris, 1808, Introduction, art.~XVI, pp.~8--9 (ledger S3).
+\bibitem{Legendre1785} Legendre, \emph{Recherches d'analyse ind\'etermin\'ee}, Histoire de l'Acad\'emie royale des sciences, ann\'ee 1785 (printed 1788), pp.~465--559 (ledger S3).
+\bibitem{Cauchy17} [Cauchy], \emph{Journal de l'\'Ecole polytechnique}, cahier~17, Paris, 1815, pp.~69--73 (ledger S2c; no author is printed on these pages, their attribution rests on a locator, and p.~29, where the memoir opens, is not collected).
+\bibitem{Scherk1825} Scherk, \emph{Mathematische Abhandlungen}, Berlin, 1825, pp.~53, 54, 57 (ledger S2c).
+\bibitem{Jacobi1841} Jacobi, memoir (its first page is not collected, so no title is given here), J.\ reine angew.\ Math.\ 22 (1841), pp.~292--304 (ledger S2c).
+\bibitem{Peacock1845} Peacock, \emph{A Treatise on Algebra}, vol.~II, Cambridge, 1845, pp.~366--386 (ledger S2c).
+\bibitem{Baltzer1857} R.~Baltzer, \emph{Theorie und Anwendung der Determinanten}, Leipzig, 1857, pp.~27--32, 35--36 (ledger S2c).
+\bibitem{Baltzer1864} R.~Baltzer, \emph{Theorie und Anwendung der Determinanten}, zweite vermehrte Auflage, Leipzig, 1864, \S8,~3,~III, p.~62 (ledger S2c).
+\bibitem{Mertens1874} Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, J.\ reine angew.\ Math.\ 78 (1874), pp.~46--62 (ledger S3b).
+\bibitem{Weber1891} H.~Weber, \emph{Elliptische Functionen und algebraische Zahlen}, Friedrich Vieweg und Sohn, Braunschweig, 1891 (not seen; cited after comment 698625 of \cite{Thread} and after reference~[H3] of \cite{th1891}).
+\bibitem{th1891} \emph{Could the class-number-one theorem have been proved in 1891? A reconstruction from Weber's modular theory}, ``Research note prepared with Codex'', historical-v0.1.0, revised 22 October 2026 (no author is printed; announced in comment 698649 of \cite{Thread}).
+\bibitem{Pescador} \emph{Landau--Siegel zeros and a Stepanov-type nonvanishing lemma}, preprint, version~3, 22 October 2026, \url{https://jacobpescador.github.io/ai-math/papers/landau-siegel-stepanov/}; author line as printed: ``GPT-6 Pro (OpenAI) and Claude Opus 5.5 (Anthropic)'', ``Posted and maintained by Jacob Pescador''.
+\bibitem{Stepanov1969} S.~A.~Stepanov, \emph{On the number of points of a hyperelliptic curve over a finite prime field}, Math.\ USSR-Izv.\ 3 (1969), pp.~1103--1114 (not seen; as cited in \cite{Pescador}).
+\bibitem{Laurent1991} M.~Laurent, \emph{Sur quelques r\'esultats r\'ecents de transcendance}, Ast\'erisque 198--199--200 (1991), pp.~209--230 (not seen; as cited in \cite{Pescador}).
+\bibitem{Dobrowolski1979} E.~Dobrowolski, \emph{On a question of Lehmer and the number of irreducible factors of a polynomial}, Acta Arith.\ 34 (1979), pp.~391--401 (not seen; as cited in \cite{Pescador}).
+\bibitem{Entry2} Peter W. Murphy, \emph{Class number one without $L$-functions: a kernel-checked determinant proof}, \url{https://doi.org/10.5281/zenodo.23563656}.
+\end{thebibliography}
+
+\noindent\emph{Note on the older titles.} Titles, names and places of the works printed before 1900 are given in modernized spelling and accents. The imprints as printed, and the page images read, are recorded row by row in the ledger (\S\ref{sec:rows}). An item marked `not seen' was not read by us and is cited after the source named with it.
+\end{document}

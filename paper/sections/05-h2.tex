@@ -1,0 +1,73 @@
+\section{H2: the Frobenius congruence in $\cO$}\label{sec:h2}
+
+We prove $z^l\equiv\conj z\pmod{l\cO}$ for every inert prime $l$ \cite[p.~1, (2)]{vD}. Van Dijk uses Euler's
+criterion; we use an explicit inverse and a root count \ftag{S4b}.
+
+\paragraph{Arithmetic of $\cO$ \ftag{S5}.} $\omega^2=(1-q+2\sqrt{-q})/4=\omega-\frac{q+1}4$ and $\conj\omega=1-\omega$.
+$\cO=\{a+b\omega\}$ is closed under $(a+b\omega)(c+d\omega)=(ac-bd\frac{q+1}4)+(ad+bc+bd)\omega$, and
+$\Nm(a+b\omega)=(a+b\omega)(a+b\conj\omega)=a^2+ab(\omega+\conj\omega)+b^2\omega\conj\omega=a^2+ab+\frac{q+1}4b^2$, with $4\Nm(a+b\omega)=(2a+b)^2+qb^2$. $\Nm$ is multiplicative (it is a product of the two conjugate factors), takes
+nonnegative integer values, and vanishes only at $0$. Also $l\cO\cap\mathbb Z=l\mathbb Z$, since $l(a+b\omega)$ is an integer iff $b=0$.
+
+\begin{lemma}[Fermat \ftag{S4a}]\label{lem:fermat}
+For a prime $l$ and an integer $a$, $a^l\equiv a\pmod l$.
+\end{lemma}
+\begin{proof}
+$l$ divides $\binom lk$ for $0<k<l$ ($l$ divides $l!=\binom lk k!(l-k)!$ and neither factorial), so
+$(a+1)^l\equiv a^l+1$; induct on $a\ge0$, and use $a^l=-(-a)^l$ for odd $l$ ($l=2$ directly).
+\end{proof}
+
+\begin{lemma}[inverses modulo an odd inert prime \ftag{S9a}]\label{lem:S9a}
+Let $p$ be an odd inert prime and $z=a+b\omega$ with $p\nmid z$ \textup(i.e.\ $p$ does not divide both $a$ and $b$\textup).
+Then $p\nmid\Nm(z)$, and $z':=\Nm(z)^{p-2}\,\conj z$ satisfies $zz'\equiv1\pmod{p\cO}$. Consequently $\cO/p\cO$ has no
+zero divisors.
+\end{lemma}
+\begin{proof}
+Suppose $p\mid\Nm(z)$, so $(2a+b)^2\equiv -qb^2\pmod p$. If $p\mid b$ then $p\mid 2a+b$, so $p\mid 2a$ and, $p$ being odd, $p\mid a$, a
+contradiction. Otherwise $b':=b^{p-2}$ is an inverse of $b$ modulo $p$ (Lemma~\ref{lem:fermat} gives
+$p\mid b(b^{p-1}-1)$, and Euclid VII.30 with $p\nmid b$ gives $bb^{p-2}\equiv1$), so $-q\equiv c^2\pmod p$ with
+$c=(2a+b)b'$. Replacing $c$ by $c+p$ if needed, $c$ is odd, so $c^2\equiv 1\equiv -q\pmod 4$ (as $q\equiv3\pmod 4$); since $4$ and $p$ are coprime,
+$c^2\equiv -q\pmod{4p}$ and $p$ is non-inert, a contradiction. The same argument makes $\Nm(z)^{p-2}$ an inverse of
+$\Nm(z)$ modulo $p$, and $z\conj z=\Nm(z)$ gives $zz'\equiv1$. If $zw\equiv0$ and $z\not\equiv0$, multiplying by $z'$
+gives $w\equiv0$.
+\end{proof}
+No field of $p^2$ elements is named: only pairs of integers and this explicit inverse are used.
+
+\begin{lemma}[factor theorem and root bound over $\cO/p\cO$ \ftag{S9b, S9c}]\label{lem:S9bc}
+Let $p$ be an odd inert prime and $G$ a polynomial with coefficients in $\cO$, read modulo $p\cO$.
+\begin{enumerate}
+\item If $G(z)\equiv0$ then $G(x)\equiv(x-z)H(x)$ for some $H$.
+\item If $G\not\equiv0$ has degree $d$, then $G$ has at most $d$ roots modulo $p$ counted with multiplicity, the
+multiplicity of $z$ being the largest $k$ with $(x-z)^k\mid G$; more precisely, for distinct roots $z_1,\dots,z_t$ of
+multiplicities $k_1,\dots,k_t$, the product $\prod_i(x-z_i)^{k_i}$ divides $G$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Divide by the monic $x-z$; the division algorithm needs no inverses. (2) Induction on $t$; the case $t=1$ is the definition of multiplicity. Write
+$G=PH$ with $P=\prod_{i<t}(x-z_i)^{k_i}$ monic. $P(z_t)$ is a product of differences $z_t-z_i\not\equiv0$, so it is
+invertible (Lemma~\ref{lem:S9a}). If $(x-z_t)\mid PH$, say $PH=(x-z_t)Q$, then $P(z_t)H(z_t)\equiv0$, so
+$H(z_t)\equiv0$ and $H=(x-z_t)H'$ by (1); cancelling the monic factor $x-z_t$ (compare leading terms) gives $PH'=Q$.
+Repeating $k_t$ times gives $(x-z_t)^{k_t}\mid H$. The degree of $G$ is then at least $\sum k_i$, since a monic
+polynomial times a nonzero one has degree the sum of the degrees.
+\end{proof}
+
+\begin{proposition}[H2]\label{prop:h2}
+Assume $\Hyp(q)$. For every inert prime $l$ and every $z\in\cO$, $z^l\equiv\conj z\pmod{l\cO}$.
+\end{proposition}
+\begin{proof}
+\emph{$l=2$.} Here $q\equiv 3\pmod 8$ by Definition~\ref{def:hyp}(b), so $(q+1)/4$ is odd and $\omega^2=\omega-\frac{q+1}4\equiv\omega+1\equiv
+1-\omega=\conj\omega\pmod{2\cO}$. For $z=a+b\omega$, $z^2\equiv a^2+b^2\omega^2\equiv a+b\conj\omega=\conj z$, using
+$a^2\equiv a$, $b^2\equiv b\pmod 2$.
+
+\emph{$l$ odd.} (1) $(z+w)^l\equiv z^l+w^l\pmod{l\cO}$ by the binomial theorem and $l\mid\binom lk$ for $0<k<l$ (proof of Lemma~\ref{lem:fermat}), so
+$(a+b\omega)^l\equiv a^l+b^l\omega^l\equiv a+b\omega^l$ by Lemma~\ref{lem:fermat}. (2) Applying (1) and multiplicativity to
+$\omega^2-\omega+\frac{q+1}4=0$ gives $(\omega^l)^2-\omega^l+(\frac{q+1}4)^l\equiv0$, and $(\frac{q+1}4)^l\equiv\frac{q+1}4\pmod l$ by Lemma~\ref{lem:fermat}, so $\omega^l$ is a root of $x^2-x+\frac{q+1}4$ modulo $l\cO$. (3) In $\cO[x]$,
+$x^2-x+\frac{q+1}4=(x-\omega)(x-\conj\omega)$ (sum $1$, product $\frac{q+1}4$), so $(\omega^l-\omega)(\omega^l-\conj\omega)\equiv0$, and by
+Lemma~\ref{lem:S9a} $\omega^l\equiv\omega$ or $\omega^l\equiv\conj\omega$. (4) $\omega^l\equiv\omega$ is impossible:
+$x^l-x$ has the $l$ distinct roots $0,1,\dots,l-1$ modulo $l\cO$ (since $l\cO\cap\mathbb Z=l\mathbb Z$), and
+$\omega$ is congruent to no integer (its $\omega$-coefficient is $1$); that would give $l+1$ distinct roots of a nonzero
+polynomial of degree $l$, against Lemma~\ref{lem:S9bc}. (5) Hence $\omega^l\equiv\conj\omega$ and
+$z^l\equiv a+b\conj\omega=\conj z$.
+\end{proof}
+The inert hypothesis enters only through Lemma~\ref{lem:S9a}, which (3) and Lemma~\ref{lem:S9bc} use.
+
+\noindent Ledger: S4a, S4b, S5, S8 (Euclid VII.30), S9a, S9b, S9c.

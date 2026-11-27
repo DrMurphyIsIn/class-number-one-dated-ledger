@@ -1,0 +1,100 @@
+\section{Files of record}\label{app:record}
+The statements of \S\ref{sec:ledger}, \S\ref{sec:certificates} and \S\ref{sec:lean} that refer to a record rest on the
+files below, which are kept with the Lean sources. A file is named with the first eight hexadecimal digits of its md5.
+\begin{itemize}
+\item[(a)] \emph{Ledger.} \texttt{LEDGER\_v4\_3} (\texttt{6405932b}): the rows, with sources, imprints, quotations and
+translations. \texttt{MANIFEST\_v4\_3} (\texttt{dc69ba3c}): the 364 page images, each with its md5.
+\item[(b)] \emph{Rules of the ledger.} Rules R1--R7 are \S3 of the plan file \texttt{PLAN\_v0.2} (lines 175--189). The
+review file of the plan records no amendment of them.
+\item[(c)] \emph{Readings.} The readings RD-1 to RD-3 (a ROUTINE row takes the latest date among the rows its proof
+uses) and RD-9 (the anchor of row S9c in a narrower setting) are in the review file of the plan (lines 3227--3230 and
+3974--3984). The anchors of rows S9b and S6b are as their ledger rows give them.
+\item[(d)] \emph{Certificates.} \texttt{s2\_result.json} (\texttt{2765a655}), written by
+\texttt{s2\_q0\_cert\_cb3ac944.py} at a precision of 256 bits: the margins of (C1)--(C3) at $\Qz$ and the cell below
+$\lam_*$ (review Part~7.2). \texttt{s5\_result.json} (\texttt{27bda4eb}): the witness primes and the survivors of the
+sieve (review Part~7.6).
+\item[(e)] \emph{Lean.} The checks were run on a frozen copy of the Lean tree (manifest \texttt{5fcbcaed}, 771 entries,
+verified before and after each check) on 25 November 2026. Each ended with a pass; the consoles and logs are in the
+record.
+\begin{itemize}
+\item Axioms: for each of the three target theorems and for \texttt{HIST1.H8.lt\_Q0}, a walk of the closure meets no
+missing name, and the axioms are exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, by the walk
+and by Lean's \texttt{collectAxioms} alike. So neither \texttt{sorryAx} nor \texttt{Lean.ofReduceBool} is in a closure.
+\item The statement of \texttt{HIST1.forms\_classNumber\_eq\_one\_iff\_lagrange} is, line for line after
+normalisation, the statement of record.
+\item The word `native' occurs on no line of the 49 source files of the closure, nor of the control and non-vacuity
+sources scanned; the uses of \texttt{decide} are the 18 and the 21 of the lists of record.
+\item Environment and closure: every module of the environment outside the Lean and Mathlib libraries and their tool
+packages is one of the 49 modules of the closure; no constant of the closure is declared by a module outside that list
+and those libraries; no constant of a deny entry of the 3c list is in the closure. A run of this check stopped on a
+module of Lean's build-tool library that Mathlib imports; it was rerun with that library classed as a tool package,
+and both runs are in the record.
+\item The 3c audit by the registered audit text: no deny hit, 28 constants on allowed entries, 11 name-scan hits, all on
+allowed entries, none unlisted.
+\item Controls of that audit, run on 26 November 2026 with the same audit text: five sources that each use one
+deny-listed Mathlib constant, and one that uses a deny-listed constant of \texttt{ELEM} (compiled into its own
+folder and imported), were each rejected, with the constant named at its list entry; a source that uses four allowed
+constants passed, with no deny hit, no unlisted hit and nine constants on allowed entries. The six sources without a
+compiled module met Mathlib for the first time in these runs and compiled without a message. Two controls needed a
+second launch because of defects of the run scripts, not of the controls: one first launch ended as a fault after the
+control itself had ended as required, one stopped before the control ran; both first launches are in the record, and
+neither is counted as a pass.
+\item Non-vacuity: for the ten names of the non-vacuity file the same walk meets no missing name and their axioms are
+among the three above.
+\item \texttt{HIST1.Main} splits on $q$ at $q\le8$ and at $q<32381$, the three ranges of \S\ref{sec:glue}.
+\end{itemize}
+Limits. No check hashes the compiled files of Mathlib, of the other packages or of the Lean toolchain; the manifest pins
+the packages by revision and by a clean working tree.
+\item[(f)] \emph{Comparator.} Run of 26 November 2026 on the same frozen tree, verified before and after; nothing under
+the Lean tree was written. Configuration \texttt{FormsClassNumberOne} (\texttt{ca078756}): challenge
+\texttt{HIST1Challenges.FormsClassNumberOne}, solution \texttt{HIST1.Main}, the one theorem and the three permitted axioms,
+nanoda enabled. Binaries: \texttt{comparator} (\texttt{57b65af9}), \texttt{lean4export} (\texttt{b8b81a76}),
+\texttt{nanoda\_bin} (\texttt{f6268f7a}); the sandbox tool was a pass-through (\texttt{e9a9f8e2}), so the run was not
+sandboxed. Console \texttt{5cc3e12d} (57 lines), log \texttt{6d8710ae}; 1690.85~s, maximum resident set size
+13\,432\,619\,008 bytes. Both builds replayed stored results only; the exported names were the theorem, the three axioms
+and the tool's own fixed names (the four \texttt{Quot} constants and 26 primitives), 34 in all. Controls, each ending with exit code 1 and the line quoted in
+\S\ref{sec:lean}: the three changed statements (configurations \texttt{c8e3300e}, \texttt{1022ac31}, \texttt{9afccac3};
+consoles \texttt{1f4b4a4c}, \texttt{d1345a39}, \texttt{38c308f2}) and the postulated axiom (\texttt{800e4a76}; console
+\texttt{2319dc2a}). Sources of the tools, as the checkouts stood on 26 November 2026: Comparator,
+\url{https://github.com/leanprover/comparator}, commit \texttt{d03acab1} (tag v4.34.0), with its toolchain file set to
+Lean v4.34.1 as the only change; \texttt{lean4export}, \url{https://github.com/leanprover/lean4export}, commit
+\texttt{076e8e57} (tag v4.34.0), the revision pinned by Comparator; nanoda, \url{https://github.com/ammkrn/nanoda_lib},
+commit \texttt{3a240721}. That each binary was built from that state is a statement of the build record, not of this
+listing. In the review record the checks of (e) other than the seven controls are Part~19.27, the Comparator run and
+its four controls Part~19.28, and the seven controls of (e) Part~19.29. \emph{Rebuild and
+second run.} On 26 November 2026 the copy was made (77 files, listing \texttt{6a45c773}) and the closure rebuilt in it (log
+\texttt{fc4281ee}; 19 calls; \texttt{HIST1.H8.Cells} 1329.88~s, maximum resident set size 8\,181\,006\,336 bytes); the
+listing of the 400 files the rebuild wrote, eight for each of the 50 modules, is \texttt{a48be1db}, and the two later runs
+compared the copy with it before and after. Comparator in the copy: console \texttt{a040c837} (57 lines), log
+\texttt{8afa859f}; 1532.11~s, 15\,141\,666\,816 bytes. Controls with the kernel check switched off: source
+\texttt{8e9b0531}, configurations \texttt{8e351e6e} (nanoda enabled) and \texttt{1b9b5e16} (nanoda disabled), consoles
+\texttt{2c4d969b} and \texttt{8be6018e}, each with exit code 1, log \texttt{1d837c41}. Neither run was sandboxed. A first
+attempt at the rebuild ended as a fault after 14 of the 19 calls, for a reason of the machine and not of Lean (by the auditor's finding, a script of
+the session changed the owner of the run's own folder, which the run tests); it is in the record (log \texttt{f66d8f3a})
+and is not counted, and the rebuild of record was made in a second, fresh copy. The review record of the reading, the rebuild, the second run and these two controls is Part~19.30; Part~19.31 lists every run made on the frozen tree by block, log and console, with the four that are not passes. \emph{The released configuration.} The released \texttt{lakefile.lean} (\texttt{146796ad}) is the checked
+one (\texttt{bbfce17e}) without its \texttt{packagesDir} line, without the declaration of the library
+\texttt{CN1Challenges} (whose module is not in the tree), and with its comments rewritten; nothing else in it differs. The
+released \texttt{lake-manifest.json} (\texttt{9317ab9e}) is the checked one (\texttt{f2c85081}) with the value of
+\texttt{packagesDir} set to \texttt{.lake/packages}. On 26 November 2026 the re-check was made twice, each time in a
+fresh copy of the other 75 files and the two configuration files, with its own copy of the nine built packages; each
+copy of the packages was compared with the packages of record by \texttt{diff -rq} at six points and differed in nothing
+but the nine git index files after their refresh. The first time the lakefile was an intermediate one (\texttt{345e8acf}:
+the checked one without the \texttt{packagesDir} line, the comment on that line shortened): rebuild log
+\texttt{f6e08a2a} (\texttt{HIST1.H8.Cells} 1576.65~s), 400 files, listing \texttt{d07cdcb1}; Comparator console
+\texttt{f81ea392}, log \texttt{d1f92326}; 1879.39~s, 13\,306\,544\,128 bytes; review record Part~19.32. The second
+time it was the released lakefile: rebuild log \texttt{5d37ee20} (\texttt{HIST1.H8.Cells} 1342.29~s), 400 files, listing
+\texttt{6d5338c5}; Comparator console \texttt{e9e72493}, log \texttt{c116eaff}; 1638.19~s, 15\,075\,278\,848 bytes;
+review record Part~19.33. Both times 48 of the 50 \texttt{.olean} files equal those of the frozen tree, the Comparator
+console has 57 lines and equals the console of the second run but for the timing lines, and Comparator was not
+sandboxed. The two listings name the same 400 files and differ in 104 of them: the 50 \texttt{.trace} and 50
+\texttt{.setup.json} files, and the two \texttt{.olean} files that differ from the frozen tree's, with their hash
+files. No control was repeated with these configuration files, and nothing was downloaded.
+\item[(g)] \emph{Statements about the Lean tree.} The statements of \S\ref{sec:lean}, `Route deviations', were compared
+with the frozen tree by script (report \texttt{ffd89286}, evidence table \texttt{5851361c}): counts of names in the 49
+closure sources with comments removed, each cited file equal to its manifest row. The two lemmas of
+\texttt{ELEM.Primes.Mertens} named there are at lines 96 and 115 of that file in the Lean tree of \cite{Entry2}
+(\texttt{70565fbc}). The earlier version of the formalization is the build recorded in review Parts~19.5 and~19.6; the
+13 source files that the route changes replaced are kept as copies made before the edits (Part~19.12). The two sieve
+controls of \S\ref{sec:cert-sieve} are the files \texttt{Control\_167} (\texttt{7e483ef5}) and \texttt{Control\_2a}
+(\texttt{21de00d0}); their failures to build are recorded in Part~19.4.
+\end{itemize}

@@ -1,0 +1,67 @@
+\section{H5: the derivative determinant is not divisible by $p$}\label{sec:h5}
+
+The construction of \S\S\ref{sec:h5}--\ref{sec:h7} is the determinant approach that comment 698809 says originates in the manuscript \cite[ref.~1]{vDfrob}, with Green's derivative determinant (698809 \cite{Thread}; cf.\ \cite[ref.~3]{vDfrob}), van Dijk's finite-field rank argument \cite{vDfrob}, and Kerr's and Barreto's simplifications \cite[refs.~2, 4]{vDfrob}; this paper claims no novelty for it (\S\ref{sec:intro}; \S\ref{sec:S0}, Lineage).
+
+Assume $\Hyp(q)$. Let $p$ be an inert prime with $p>4\sqrt q$ and $p\ge40$ (assumed here; \S\ref{sec:p-conditions} shows that they hold for the $p$ of
+\S\ref{sec:h4} when $y$ and $q$ are as in \S\ref{sec:h8}); $p$ is odd, as $p\ge40$. Put $S:=\lfloor p/40\rfloor$, so $1\le S<p$, and let
+$z_1,\dots,z_p\in\cO$ be pairwise distinct modulo $p\cO$ (\S\ref{sec:points} constructs them). Derivatives are
+ordinary derivatives of polynomials with coefficients in $\cO$, taken in characteristic $0$; entries are read modulo
+$p$ when needed \cite[p.~2]{vD}.
+
+\paragraph{The matrix.} Rows are indexed by $(r,s)$ with $0\le r<p$, $0\le s<S$, columns by $(i,j)$ with $1\le i\le p$,
+$0\le j<S$; both sets have $pS$ elements. The entry is
+\[ \mathcal A_{(r,s),(i,j)}:=\Bigl[\frac{d^j}{dx^j}x^ry^s\Bigr]_{(x,y)=(z_i,\conj{z_i})}=(r)_j\,z_i^{\,r-j}\,\conj{z_i}^{\,s}
+\quad(0\text{ if }j>r), \] where $y$ is a second polynomial variable, not the parameter $y$ of \S\ref{sec:h4}.
+Let $\Delta:=\det\mathcal A$ (Leibniz expansion \ftag{S2a}) and $D:=\Delta\conj\Delta=\Nm(\Delta)$, a nonnegative integer (\S\ref{sec:h2}).
+
+\begin{lemma}[Lemma E \ftag{S2c}]\label{lem:E}
+Let $R$ be a commutative ring in which every nonzero element is invertible \textup(here $\cO/p\cO$, by
+Lemma~\ref{lem:S9a}\textup), and $M$ an $m\times k$ matrix over $R$ with $m\ge k$. If $m>k$, or $m=k$ and $\det M=0$,
+then some nonzero $c\in R^m$ has $cM=0$.
+\end{lemma}
+\begin{proof}
+Induction on $k$. For $k=0$, $m\ge1$ (the $0\times0$ determinant is $1$), and any nonzero $c$ works. If column $1$ of
+$M$ is zero, apply the induction hypothesis to $M$ without it ($m>k-1$); the resulting $c$ works. Otherwise choose $i$ with $M_{i1}\neq0$ and subtract
+$(M_{j1}/M_{i1})$ times row $i$ from each row $j\neq i$; call the result $M'$, and let $N$ be $M'$ without row $i$ and
+column $1$, of size $(m-1)\times(k-1)$. If $m=k$, then $\det M=\det M'$ \ftag{S2b} $=\pm M_{i1}\det N$ (expansion along column $1$, which has one nonzero entry) \ftag{S2a}, so $\det N=0$. By induction ($m-1\ge k-1$) some nonzero $d=(d_j)_{j\neq i}$ has $dN=0$; since column $1$ of $M'$ vanishes off row $i$,
+$\sum_{j\neq i}d_j(\text{row }j\text{ of }M')=0$, and substituting row $j$ of $M'$ $=$ row $j$ of $M-(M_{j1}/M_{i1})$
+row $i$ of $M$ gives a relation among the rows of $M$ whose coefficients at the rows $j\neq i$ are the $d_j$, not all zero.
+\end{proof}
+
+\begin{lemma}[S6b: multiplicity from vanishing derivatives]\label{lem:S6b}
+Let $G$ be a polynomial with coefficients in $\cO$, $z\in\cO$, and $S\le p$. If $G^{(j)}(z)\equiv0\pmod{p\cO}$ for all
+$0\le j<S$, then $(x-z)^S$ divides $G$ modulo $p$.
+\end{lemma}
+\begin{proof}
+If $G\equiv0$ there is nothing to prove. Otherwise let $k$ be the largest integer with $(x-z)^k\mid G$ modulo $p$ ($k$ is
+at most the degree, by Lemma~\ref{lem:S9bc}), and write $G=(x-z)^kH+pG_1$ with $H,G_1\in\cO[x]$ and $H(z)\not\equiv0$ (else $k$ is not maximal, by Lemma~\ref{lem:S9bc}(1)).
+If $k<S$, the Leibniz rule \ftag{S6a} gives $G^{(k)}=\sum_{i\le k}\binom ki[(x-z)^k]^{(i)}H^{(k-i)}+pG_1^{(k)}$, and
+$[(x-z)^k]^{(i)}=(k)_i(x-z)^{k-i}$ vanishes at $z$ for $i<k$ and equals $k!$ for $i=k$. So
+$G^{(k)}(z)\equiv k!\,H(z)$. Since $k<S\le p$, $k!$ is prime to $p$, and Lemma~\ref{lem:S9a} gives $G^{(k)}(z)\not\equiv0$,
+contradicting the hypothesis at $j=k$. Hence $k\ge S$.
+\end{proof}
+The lemma fails at $S=p+1$; here $S<p$.
+
+\begin{proposition}[H5; van Dijk, p.~2]\label{prop:h5}
+$\Delta\not\equiv0\pmod{p\cO}$. Hence $D=\Nm(\Delta)$ is a positive integer.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:E} (contrapositive, $m=k=pS$, $R=\cO/p\cO$) it suffices to show that no nonzero $c=(c_{rs})$ over
+$\cO/p\cO$ satisfies $\sum_{r,s}c_{rs}\mathcal A_{(r,s),(i,j)}\equiv0$ for all $(i,j)$. By Proposition~\ref{prop:h2} at $p$,
+$\conj{z_i}\equiv z_i^p$, and $(r)_j\equiv(r+ps)_j\pmod p$ factor by factor. Hence
+\[ \mathcal A_{(r,s),(i,j)}\equiv(r+ps)_j\,z_i^{\,r+ps-j}=\Bigl[\frac{d^j}{dx^j}x^{r+ps}\Bigr](z_i)\pmod{p\cO}; \]
+for $j>r$ the entry is $0$ and $z_i^{\,r-j}$ is not formed, and the right side vanishes too (for $s=0$ exactly; for $s\ge1$ modulo $p$, as $(r+ps)_j$ contains the factor $ps$). So a row relation says that
+$G(x):=\sum_{r,s}c_{rs}x^{r+ps}$, with each $c_{rs}$ taken in $\cO$, satisfies $G^{(j)}(z_i)\equiv0$ for all
+$1\le i\le p$ and $0\le j<S$. The exponents $r+ps$ are pairwise distinct (base-$p$ digits) and all $<pS$; so if
+$c\not\equiv0$ then $G\not\equiv0$ and $\deg G<pS$. By Lemma~\ref{lem:S6b}, $(x-z_i)^S\mid G$ for each $i$, and by
+Lemma~\ref{lem:S9bc}(2) the product of these $p$ factors divides $G$, so $\deg G\ge pS$: a contradiction.
+\end{proof}
+In this sense the matrix is, modulo $p$, the Hermite-type matrix of the monomials $x^{r+ps}$; the name is modern, and
+nothing of Hermite is used.
+
+\subsection{Conditions on $p$}\label{sec:p-conditions}
+H5--H7 use: (c1) $p$ odd and inert; (c2) $S\ge1$, i.e.\ $p\ge40$; (c3) $S<p$ (automatic); (c4) distinct points,
+which \S\ref{sec:points} obtains from $p>4\sqrt q$ (its count also uses $q\ge11$). For $p>y=e^{c_2}q$ with any $c_2\ge0$ and $q\ge10^4$
+(\S\ref{sec:h8}), all hold: $p>q\ge100\sqrt q>4\sqrt q$ and $p>10^4>40$, so $S\ge250$ and $p$ is odd.
+
+\noindent Ledger: S2a, S2b, S2c, S6a, S6b, S9a, S9b, S9c, H2, S5, S10b (formal derivatives of polynomials); the points $z_i$ of \S\ref{sec:points}.

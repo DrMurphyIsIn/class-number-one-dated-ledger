@@ -1,0 +1,77 @@
+\section{H8: the comparison, uniformly in $q$}\label{sec:h8}
+
+\subsection{The function $G$}\label{sec:G}
+Assume $\Hyp(q)$ with $q\ge10^4$, and let $y,n,p$ be as in \S\ref{sec:h4} with $y>40$ and $\Ly\ge6$; then $p$ is inert and
+$y<p\le n$; with $y=e^{c_2}q$ (\S\ref{sec:margins}), for every $c_2\ge0$, $p>y\ge q>4\sqrt q$ and $p>40$, so the conditions of \S\ref{sec:p-conditions} hold. \eqref{eq:U} and \eqref{eq:Lo'} bound the
+same positive integer $D$, so \eqref{eq:Lo'}$-$\eqref{eq:U}$\le0$. Writing $L=\log p$ and inserting $\Sigma(p)$ from
+\eqref{eq:H3.2},
+\[ 0\ge\text{\eqref{eq:Lo'}}-\text{\eqref{eq:U}}\ge G(L), \]
+\[ G(L):=\frac{19}{40}L-\frac\lam4-K_0(y)-\frac5{6\sqrt q}\Bigl(L^2-(\lam-\log4)^2+2(\lam-\log4)\Bigr)-E(L), \]
+\[ K_0(y):=\frac32-\log2+\Cbar(y),\qquad
+E(L):=\frac2{\sqrt q}Le^{-L/2}+8(\lam-\log4+1)e^{-\lam}+\sqrt2\,q^{1/4}e^{-L/2}+4Le^{-L}+\epsilon_S(y). \]
+The slope $\frac{19}{40}=1-\frac12-\frac1{40}$ is van Dijk's; $K_0$ collects his $\frac32$, $3.5$ (now $\Cbar(y)$) and
+$-\log2$; $E$ collects his $0.001$ ($\delta_B$), $10^{-6}$ ($4L/p$), $0.01$ ($\epsilon_S$) and the lower-order terms of $\Sigma$;
+the $\frac5{6\sqrt q}(\cdots)$ term is his $5.2$.
+
+\paragraph{Concavity and the chord.} For $L\ge4$ every term of $E$ is convex in $L$: $(Le^{-L/2})''=e^{-L/2}(L/4-1)$,
+$(e^{-L/2})''>0$, $(Le^{-L})''=e^{-L}(L-2)$, and the rest are constant in $L$; $L^2$ is convex and, for $L>0$, increasing ($(L^2)''=2$, $(L^2)'=2L$). So
+$G=\ell-\phi$ on $[4,\infty)$ with $\ell$ linear and $\phi$ twice continuously differentiable with $\phi''\ge0$. For such
+$\phi$, $\phi((1-t)a+tb)\le(1-t)\phi(a)+t\phi(b)$ for $a\le b$ and $0\le t\le1$, by the fundamental theorem of calculus:
+$\phi'$ is nondecreasing, since $\phi'(v)-\phi'(u)=\int_u^v\phi''\ge0$; with $z=(1-t)a+tb$,
+$\phi(z)-\phi(a)=\int_a^z\phi'\le(z-a)\phi'(z)$ and $\phi(b)-\phi(z)=\int_z^b\phi'\ge(b-z)\phi'(z)$; and
+$t(b-z)=(1-t)(z-a)$. This passes directly from $\phi''\ge0$ to the chord form, with no step through the midpoint form
+\ftag{S7e (chord form), S7b (FTC: monotonicity from the sign of a derivative), S6a (product rule), S10b, S10a}. Hence $G((1-t)a+tb)\ge(1-t)G(a)+tG(b)$: if $G(\Ly)>0$ and $G(L_{\max})>0$ with $4\le\Ly<L_{\max}$, then
+$G>0$ on $[\Ly,L_{\max}]$, which contains $\log p$ for every $p\in(y,n]$, as $\Ly<\log p\le\Ln\le L_{\max}$ (\S\ref{sec:h4}). That contradicts $G(\log p)\le0$.
+
+\begin{proposition}[conditional core]\label{prop:core-cond}
+If $q\ge10^4$ and, with $y=y(q)$, $n=n(q)$ as below,
+\[ \text{(C1) } G(\Ly)>0,\qquad\text{(C2) } 1-4AK\ge0.02,\qquad\text{(C3) } G(L_{\max})>0\quad(L_{\max}=L_-+1.01), \]
+then $\Hyp(q)$ is false.
+\end{proposition}
+Under (C2) and $q\ge10^4$, \S\ref{sec:h4} gives $n>y$, $\Ln<L_+$ and $L_-\ge K>\Ly\ge6$, and Theorem~\ref{thm:h4}
+produces $p$.
+
+\subsection{The choice of $y$ and $n$; monotone lower bounds for the margins}\label{sec:margins}
+Put $y(q):=e^{c_2}q$, i.e.\ $\Ly=\lam+c_2$, with $c_2=7$; then $y\ge q/4$, and $y>1000$, $\Ly>8$ for $q\ge10^4$ ($\Ly\ge\log10^4>8\log3>8$, Appendix~\ref{app:coarse}(ii)). Let $n(q)$ be
+the least integer with $\log n\ge L_-+1$. Throughout, $K$ is the $K$ of \S\ref{sec:h4} with $c_6$ replaced by $\cbar$; the
+statement of \S\ref{sec:h4} persists, since its proof ends in $A\Ln^2-\Ln+K\ge0$, which survives an increase of $K$. All
+quantities are then explicit functions of $\lam$. With $y=e^{\Ly}$:
+\begin{align*}
+A(\lam)&=\tfrac56e^{-\lam/2}\tfrac y{y-1},\\
+K_{\mathrm{up}}(\lam)&:=1+\tfrac16(\Ly+3/y)^2+\cbar+\tfrac y{y-1}(6\Ly+4)e^{-(\lam+\Ly)/2}\ \ (\ge K),\\
+K_{\mathrm{low}}(\lam)&:=1+\Ly^2\bigl(\tfrac16-A\bigr)\ \ (\le K),\\
+\bar E(\lam)&:=E(\Ly)=\tfrac2{\sqrt q}\Ly e^{-\Ly/2}+8(\lam-\log4+1)e^{-\lam}+\sqrt2e^{-c_2/2}e^{-\lam/4}+4\Ly e^{-\Ly}
++\tfrac{40\Ly}{y-40}+\tfrac{2\Ly}y,\\
+m_1(\lam)&:=\tfrac{19}{40}\Ly-\tfrac\lam4+\log2-\tfrac32-\Cbar(y)-\tfrac56e^{-\lam/2}\bigl[\Ly^2+2(\lam-\log4)\bigr]-\bar E(\lam),\\
+m_2(\lam)&:=1-4A(\lam)K_{\mathrm{up}}(\lam),\qquad \bar L_{\max}(\lam):=\frac{2K_{\mathrm{up}}}{1+\sqrt{m_2}}+1.01,\\
+m_3(\lam)&:=\tfrac{19}{40}(K_{\mathrm{low}}+1)-\tfrac\lam4-K_0(y)-\tfrac56e^{-\lam/2}\bigl[\bar L_{\max}^2+2(\lam-\log4)\bigr]-\bar E(\lam).
+\end{align*}
+Then $G(\Ly)\ge m_1$, since $G(\Ly)-m_1=\frac5{6\sqrt q}(\lam-\log4)^2\ge0$, using $E(\Ly)=\bar E$; $1-4AK\ge m_2$, since
+$K\le K_{\mathrm{up}}$; if $m_2>0$ then $L_{\max}\le\bar L_{\max}$, since $L_-=\frac{2K}{1+\sqrt{1-4AK}}\le\frac{2K_{\mathrm{up}}}{1+\sqrt{m_2}}$;
+and $G(L_{\max})\ge m_3$, since $\frac{19}{40}L_{\max}\ge\frac{19}{40}(L_-+1)\ge\frac{19}{40}(K+1)\ge\frac{19}{40}(K_{\mathrm{low}}+1)$,
+$L_{\max}^2\le\bar L_{\max}^2$, and $E(L_{\max})\le E(\Ly)=\bar E$ because every term of $E$ is decreasing in $L$
+($Le^{-L/2}$ for $L\ge2$, $e^{-L/2}$, and $Le^{-L}$ for $L\ge1$, whose derivatives $(1-L/2)e^{-L/2}$, $-\frac12e^{-L/2}$ and $(1-L)e^{-L}$ are ${}\le0$ there).
+
+\begin{lemma}[monotonicity]\label{lem:monotone}
+For $\lam\ge4$ the functions $m_1$ and $m_2$ are increasing in $\lam$; for $\lam\ge4$ with $\Ly\ge7.2$ and $m_2>0$, $m_3$ is increasing in $\lam$.
+\end{lemma}
+\begin{proof}
+$\bar E$ is decreasing term by term (a product of positive decreasing functions is decreasing, and so is a sum of decreasing functions; $\Ly=\lam+c_2$, so $d\Ly/d\lam=1$): $\frac2{\sqrt q}=2e^{-\lam/2}$ decreases (derivative $-e^{-\lam/2}$) and $\Ly e^{-\Ly/2}$ decreases for $\Ly>2$ (derivative $(1-\Ly/2)e^{-\Ly/2}$); $(\lam-\log4+1)e^{-\lam}$ decreases for $\lam>\log4$ (derivative $(\log4-\lam)e^{-\lam}$); $e^{-\lam/4}$ decreases (derivative $-\frac14e^{-\lam/4}$); $\Ly e^{-\Ly}$ decreases for $\Ly>1$ (derivative $(1-\Ly)e^{-\Ly}$); $\frac{40\Ly}{y-40}$ decreases, since its derivative in $\Ly$ has the sign of $(y-40)-\Ly y=y(1-\Ly)-40<0$; and $\frac{2\Ly}y=2\Ly e^{-\Ly}$ decreases, as $\Ly e^{-\Ly}$ does. $\Cbar(y)$ decreases in $y$, hence in $\lam$, so $-K_0(y)$ and $-\Cbar(y)$ increase. $e^{-\lam/2}\Ly^2$ decreases for $\Ly>4$ (its derivative has the sign of $2\Ly-\Ly^2/2$); $e^{-\lam/2}(\lam-\log4)$ decreases for $\lam>2+\log4$, and $2+\log4<3.4$ (Appendix~\ref{app:coarse}); $e^{-\lam/2}$ decreases. So $m_1$ increases, its linear part having slope $\frac{19}{40}-\frac14>0$.
+For $m_2$: $4AK_{\mathrm{up}}=\frac{10}3e^{-\lam/2}\frac y{y-1}K_{\mathrm{up}}$, where $\frac y{y-1}=1+\frac1{y-1}$ decreases, $e^{-\lam/2}(\Ly+3/y)^2$ decreases for $\Ly\ge4$, $e^{-\lam/2}$ times a constant decreases, and $e^{-\lam/2}(6\Ly+4)e^{-\Ly/2}e^{-\lam/2}$ decreases (as $(6\Ly+4)e^{-\Ly/2}$ decreases for $\Ly>\frac43$, its derivative being $(4-3\Ly)e^{-\Ly/2}$); so $m_2$ increases.
+For $m_3$: from $A'=-A(\frac12+\frac1{y-1})$, $K_{\mathrm{low}}'=\frac\Ly3+A\Ly(\frac\Ly2-2)+\frac{A\Ly^2}{y-1}\ge\frac\Ly3$ for $\Ly\ge4$, so $\frac{19}{40}(K_{\mathrm{low}}+1)-\frac\lam4$ has derivative at least $\frac{19}{120}\Ly-\frac14>0$. With $u:=\Ly+3/y$, $K_{\mathrm{up}}'\le u/3$ (the last term of $K_{\mathrm{up}}$ is decreasing) and $K_{\mathrm{up}}\ge1+u^2/6$; $e^{-\lam/2}K_{\mathrm{up}}^2$ decreases if $u^2-8u+6>0$, which holds for $u>4+\sqrt{10}$, hence for $u>\Ly\ge7.2$ (as $3.2^2>10$); $e^{-\lam/2}K_{\mathrm{up}}$ decreases since $u^2-4u+6>0$; and $1/(1+\sqrt{m_2})$ decreases, as $m_2$ increases. So $e^{-\lam/2}\bar L_{\max}^2=e^{-\lam/2}(a+1.01)^2$, with $a=\frac{2K_{\mathrm{up}}}{1+\sqrt{m_2}}$, is a sum of three decreasing terms, and, with $-K_0(y)$ and $-\bar E$ increasing and $e^{-\lam/2}(\lam-\log4)$ decreasing, $m_3$ increases.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+If $\lam_1\ge4$, $\lam_1+c_2\ge7.2$, $e^{\lam_1}\ge10^4$ and
+\[ m_1(\lam_1)>0,\qquad m_2(\lam_1)\ge0.02,\qquad m_3(\lam_1)>0, \tag{M}\]
+then, by Lemma~\ref{lem:monotone} and the bounds $G(\Ly)\ge m_1$, $1-4AK\ge m_2$, $G(L_{\max})\ge m_3$, \textup{(C1)}, \textup{(C2)} and \textup{(C3)} hold for every $\lam\ge\lam_1$.
+\end{corollary}
+This is the analogue of van Dijk's ``The left side increases with $q$'' \cite[p.~3]{vD}, proved for explicit lower bounds of
+the margins: the margins themselves contain the self-referential $L_-$ and, through $n$, an integer part.
+
+\subsection{$\Qz$}\label{sec:Q0}
+$\Qz$ is an integer $\ge10^4$ for which the following are certified (\S\ref{sec:cert-q0}): (Q0-a) the inequalities (M) at
+$\lam_1=14$, $c_2=7$; (Q0-b) (C1), (C2), (C3) for every real $\lam\in[\log\Qz,\lam_1]$. Then for every prime
+$q\equiv3\pmod8$ with $q\ge\Qz$, $\Hyp(q)$ is false: that is the core theorem. The certified value is $\Qz=32381$ (\S\ref{sec:cert-q0}).
+
+\noindent Ledger: \S\ref{sec:h3} ($\Sigma$), \S\ref{sec:h4}, \S\ref{sec:h6}, \S\ref{sec:h7}; S7e (chord form), S7b (FTC: monotonicity from the sign of a derivative), S6a (product rule), S10b, S10a (the convexity and monotonicity checks).

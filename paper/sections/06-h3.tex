@@ -1,0 +1,57 @@
+\section{H3: the non-inert primes are sparse}\label{sec:h3}
+
+Assume $\Hyp(q)$ and $q\ge11$. Let $N(x)$ be the number of non-inert primes $l\le x$; the ramified prime $q$ counts
+($q=f(-1,2)=1-2+(q+1)$). This is van Dijk's count \cite[p.~1, $N(x)$ and (3)]{vD}, with his constants $5/3$ and $2$. Counting the integers represented by the principal form was suggested in the thread by Pratt (698476) \cite{Thread}.
+
+\begin{lemma}[lattice count]\label{lem:h3-count}
+For all $x>0$,
+\begin{equation}\label{eq:H3.1}
+N(x)\le \frac{5x}{3\sqrt q}+2\sqrt{x/q}, \tag{H3.1}
+\end{equation}
+and $N(t)=0$ for $t<q/4$.
+\end{lemma}
+\begin{proof}
+Each non-inert $l$ is $f(u,v)$ with $v\neq0$ (Definition~\ref{def:hyp}(d)). Replacing $(u,v)$ by $(-u,-v)$ we may take
+$v>0$; then $w:=2u+v$ has the parity of $v$ and $4l=w^2+qv^2$, and replacing $(u,v)$ by $(-u-v,v)$ leaves $f$ unchanged ($f(-u-v,v)=f(u,v)$) and replaces $w$ by
+$-w$, so we may take $w\ge0$. Distinct primes give distinct pairs $(w,v)$, since the pair determines the value $l=(w^2+qv^2)/4$. For fixed $v$ the admissible $w$ lie in
+$[0,\sqrt{4x-qv^2}]$ with a fixed parity, at most $\sqrt{x-qv^2/4}+1$ of them, and $1\le v\le V:=2\sqrt{x/q}$. So
+\[ N(x)\le\sum_{1\le v\le V}\Bigl(\sqrt x\sqrt{1-(v/V)^2}+1\Bigr). \]
+Since $\sqrt{1-t^2}\le1-t^2/2$ on $[0,1]$ (square both sides) and $1-t^2/2$ is decreasing there (its derivative $-t$ is ${}\le0$, and zero only at $t=0$; the derivative rule at the start of \S\ref{sec:wheel}), the sum of
+$1-(v/V)^2/2$ over the integers $1\le v\le V$ is at most its integral over $[0,V]$: for decreasing $\phi$,
+$\phi(v)\le\int_{v-1}^v\phi$; sum over $1\le v\le V$, then extend from $\lfloor V\rfloor$ to $V$, as $\phi\ge1/2>0$ on
+$[0,V]$ \ftag{S7c}. The integral is $V(1-1/6)=5V/6$. Hence $N(x)\le\frac56V\sqrt x+V=\frac{5x}{3\sqrt q}+2\sqrt{x/q}$, which is \eqref{eq:H3.1}. A non-inert prime $l$ has $4l\ge q$
+by Definition~\ref{def:hyp}(c), and $4l\neq q$ as $q$ is odd, so $N(t)=0$ for $t<q/4$.
+\end{proof}
+
+\paragraph{Partial summation \ftag{S7b, S7d}.} For $0<l\le Y$, since $\frac{d}{dt}\bigl(-\frac{\log t}t\bigr)
+=\frac{\log t-1}{t^2}$,
+\[ \frac{\log l}{l}=\frac{\log Y}{Y}+\int_l^Y\frac{\log t-1}{t^2}\,dt. \]
+Summing over the non-inert $l\le Y$ and exchanging the finite sum with the integral,
+\[ \sum_{\text{non-inert } l\le Y}\frac{\log l}l=N(Y)\frac{\log Y}Y+\int_{q/4}^Y N(t)\frac{\log t-1}{t^2}\,dt, \]
+the integral starting at $q/4$ because $N$ vanishes below it. For $t\ge q/4\ge 11/4>e$ (Appendix~\ref{app:coarse})
+the factor $\log t-1$ is positive, so \eqref{eq:H3.1} may be inserted. With the antiderivatives
+$\int\frac{\log t-1}t\,dt=\frac{\log^2t}2-\log t$ and $\int(\log t-1)t^{-3/2}dt=-2(\log t+1)t^{-1/2}$ (differentiate: $-2t^{-3/2}+(\log t+1)t^{-3/2}$) and $a:=q/4$ (so $\sqrt{qa}=q/2$):
+\begin{align*}
+\int_a^Y\frac{5t}{3\sqrt q}\frac{\log t-1}{t^2}dt&=\frac5{6\sqrt q}\bigl[\log^2Y-2\log Y-\log^2a+2\log a\bigr],\\
+\int_a^Y2\sqrt{t/q}\,\frac{\log t-1}{t^2}dt&=\frac2{\sqrt q}\Bigl[-\frac{2(\log Y+1)}{\sqrt Y}+\frac{2(\log a+1)}{\sqrt a}\Bigr]
+\le\frac{8(\log(q/4)+1)}q,\\
+N(Y)\frac{\log Y}Y&\le\frac5{3\sqrt q}\log Y+\frac{2\log Y}{\sqrt{qY}}.
+\end{align*}
+Adding, $-2\log Y$ and $+2\log Y$ cancel, and for every $Y\ge q/4$
+\begin{multline}\label{eq:H3.2}
+\sum_{\text{non-inert } l\le Y}\frac{\log l}l\le\frac5{6\sqrt q}\bigl[\log^2Y-\log^2(q/4)+2\log(q/4)\bigr]\\
++\frac{2\log Y}{\sqrt{qY}}+\frac{8(\log(q/4)+1)}q=:\Sigma(Y). \tag{H3.2}
+\end{multline}
+At $Y=q^3$, $\Sigma(Y)$ has the shape of van Dijk's (3), $\frac5{6\sqrt q}(8\log^2q+5\log q)+\frac{8\log q+8}q$, with the same constants:
+$\log^2Y-\log^2(q/4)+2\log(q/4)=9\lam^2-(\lam-\log4)^2+2\lam-2\log4=8\lam^2+(2+2\log4)\lam-\log^24-2\log4\le8\lam^2+4.78\lam$ ($2+2\times1.3863=4.7726$), and $2\log Y/\sqrt{qY}=6\lam/q^2$; van Dijk's $8\log^2q+5\log q$ absorbs both for $q\ge11$, since $\frac5{6\sqrt q}(5-4.7726)\lam\ge6\lam/q^2$ iff $q^{3/2}\ge36/(5\times0.2274)=31.66$, i.e.\ $q\ge10.01$; and $8(\log(q/4)+1)/q<(8\log q+8)/q$.
+
+\paragraph{The $(y,n]$ form.} Let $q/4\le y<n$. Applying the identity with $Y=n$ to each non-inert $l\in(y,n]$,
+\[ \sum_{\substack{\text{non-inert}\\ y<l\le n}}\frac{\log l}l=(N(n)-N(y))\frac{\log n}n+\int_y^n(N(t)-N(y))\frac{\log t-1}{t^2}dt. \]
+Dropping the $-N(y)$ terms ($\log t-1>0$ for $t\ge y\ge q/4>e$), inserting \eqref{eq:H3.1} and dropping
+$-4(\log n+1)/\sqrt{qn}$ (the term $\frac5{3\sqrt q}\log n$ from the boundary cancels the $-2\log n$ inside the bracket, as before, and the lower limit $y$ gives $4(\log y+1)/\sqrt{qy}$),
+\begin{equation}\label{eq:H3.3}
+\sum_{\substack{\text{non-inert}\\ y<l\le n}}\frac{\log l}l\le\frac5{6\sqrt q}\bigl(\log^2n-\log^2y+2\log y\bigr)
++\frac{2\log n}{\sqrt{qn}}+\frac{4(\log y+1)}{\sqrt{qy}}. \tag{H3.3}
+\end{equation}
+
+\noindent Ledger: S7b, S7c, S7d, S10a, S10b.

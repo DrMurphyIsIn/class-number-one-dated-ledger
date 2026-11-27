@@ -1,0 +1,55 @@
+{
+  "title": "Class number one for positive definite binary quadratic forms by a derivative determinant, with a dated ledger of its ingredients: paper and Lean formalization",
+  "creators": [
+    {
+      "name": "Murphy, Peter W."
+    }
+  ],
+  "description": "<p>A proof that the primitive positive definite binary quadratic forms of a negative fundamental discriminant &minus;q form a single proper equivalence class if and only if q is one of 3, 4, 7, 8, 11, 19, 43, 67, 163, with a ledger that gives each ingredient of the proof a date only from a collected page image, and a Lean 4 formalization with Mathlib. The base argument is R. van Dijk's; one step of it is changed.</p>\n\n<p><b>What is checked.</b> The Lean proof of the theorem was accepted by two kernels (Lean's and nanoda) through Comparator in local, unsandboxed runs, and depends on Lean's three standard axioms only. The Lean artefact certifies the mathematics, not any date. The README states what each check covers and what it does not. The work has not been refereed.</p>\n\n<p><b>Relation to other work.</b> This is a separate release beside The Boundaries of Class (10.5281/zenodo.23550257), whose second entry is the earlier paper cited here.</p>\n\n<p><b>AI disclosure.</b> The work was produced with extensive use of Claude (Anthropic) under the author's direction; the Lean checks were run on the author's approval from scripts written by one AI session and reviewed by another, and their records were checked against the logs. That review is not a substitute for a human referee.</p>\n\n<p><b>Licensing.</b> The Lean code is Apache-2.0, and the paper and the other documents are CC-BY-4.0.</p>",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "class number one",
+    "binary quadratic forms",
+    "derivative determinant",
+    "Frobenius",
+    "Legendre's formula",
+    "history of mathematics",
+    "Lean 4",
+    "formal verification",
+    "Comparator"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DrMurphyIsIn/class-number-one-dated-ledger",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.23550257",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23563656",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2610.00568v1",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2610.00409v2",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

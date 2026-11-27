@@ -1,0 +1,111 @@
+\section{H4: an inert prime in a prescribed range}\label{sec:h4}
+
+H4 was proposed by an AI session of this team. In the thread, Pratt suggested finding a large auxiliary inert prime from the count of the integers the principal form represents, for use as in van Dijk's argument \cite{vDfrob} (698476) \cite{Thread}. This section replaces van Dijk's central-binomial step \cite[p.~2]{vD}, which locates an inert prime
+in $(q^3/(5\log q),q^3]$. Here an inert prime is found in $(y,n]$, where $y\ge q/4$ is chosen in \S\ref{sec:h8} and
+$\log n$ is of the order of $\frac16(\log y)^2$ (\emph{Size}, below).
+
+\subsection{The function $g$ and the wheel}\label{sec:wheel}
+
+Here and below, a function with a continuous derivative ${}\ge0$ (${}\le0$) on an interval is nondecreasing (nonincreasing) there, and increasing (decreasing) if that derivative vanishes at only finitely many points, by the fundamental theorem of calculus: $f(v)-f(u)=\int_u^vf'$ \ftag{S7b}. Let $g(t):=\frac{\log t}{t-1}$ for $t>1$. Then $g(t)=\int_0^1\frac{dv}{1+v(t-1)}$, and for each $v\in(0,1]$ the
+integrand is positive, decreasing and convex in $t>1$, where $1+v(t-1)>0$ (its first and second derivatives in $t$ are $-v/(1+v(t-1))^2<0$ and $2v^2/(1+v(t-1))^3>0$), so $g$ is
+positive, decreasing and convex on $(1,\infty)$. Directly, $(t-1)^3g''(t)=h(t):=2\log t-\frac{(t-1)(3t-1)}{t^2}$, with
+$h(1)=0$ and $h'(t)=2(t-1)^2/t^3\ge0$, so $g''>0$ on $(1,\infty)$. Also $g(2)=\log 2$ and $g(3)=\frac12\log 3$.
+
+\begin{lemma}[midpoint device; van Dijk's Lemma~1, second part \ftag{S7e}]\label{lem:midpoint}
+If $\phi$ is continuously differentiable on $[c-3,c+3]$ with $\phi''\ge0$ off finitely many points, then
+$\phi(c-u)+\phi(c+u)\ge2\phi(c)$ for $0\le u\le3$, and hence $\int_{c-3}^{c+3}\phi\ge6\phi(c)$.
+\end{lemma}
+\begin{proof}
+$\phi'$ is nondecreasing, by integrating $\phi''$ piece by piece; so
+$\phi(c+u)-\phi(c)-(\phi(c)-\phi(c-u))=\int_0^u(\phi'(c+s)-\phi'(c-s))\,ds\ge0$. Integrate over $u\in[0,3]$.
+\end{proof}
+
+\paragraph{The wheel modulo 6.} Every prime is $2$, $3$, or of the form $6j+5$ or $6j+7$ with $j\ge0$ (a prime $>3$ is $\pm1\bmod6$). Put, for $y\ge3$,
+\[ W(y):=g(2)+g(3)+\sum_{j\ge0,\ 6j+5\le y}g(6j+5)+\sum_{j\ge0,\ 6j+7\le y}g(6j+7). \]
+The integer $1$ never occurs, $5$ occurs once, every prime $\le y$ occurs, and composites only add positive terms; so
+$\sum_{\text{primes }p\le y}g(p)\le W(y)$. Lemma~\ref{lem:midpoint} at $c=6j+5$ (window $[6j+2,6j+8]$) and $c=6j+7$
+(window $[6j+4,6j+10]$), with $j_5$, $j_7$ the largest $j$ with $6j+5\le y$, resp.\ $6j+7\le y$, the windows of each class tiling $[2,6j_5+8]$ and $[4,6j_7+10]$, and $6j_5+8,\,6j_7+10\le y+3$,
+gives
+\begin{equation}\label{eq:H4.1}
+W(y)\le g(2)+g(3)+\tfrac16\int_2^{y+3}g+\tfrac16\int_4^{y+3}g. \tag{H4.1}
+\end{equation}
+Since $g(t)=\frac{\log t}t+\frac{\log t}{t(t-1)}$, for $1<a<Y$
+\[ \int_a^Yg\le\frac{\log^2Y-\log^2a}2+J(a),\qquad J(a):=\int_a^\infty\frac{\log t}{t(t-1)}\,dt. \]
+$J$ is a named symbol; only the following bounds are used. $\frac{\log t}{t(t-1)}\le\frac{\log t}{(t-1)^2}$ and
+$\int_b^\infty\frac{\log t}{(t-1)^2}dt=\frac{\log b}{b-1}+\log\frac b{b-1}$ (antiderivative
+$-\frac{\log t}{t-1}+\log\frac{t-1}t$, which tends to $0$ at infinity), so $J(2)\le2\log2$ and $J(4)\le\frac83\log2-\log3$. Inserting into
+\eqref{eq:H4.1} with $\log^24=4\log^22$,
+\[ W(y)\le\tfrac16\log^2(y+3)+c_6,\qquad c_6:=\log2+\tfrac12\log3-\tfrac5{12}\log^22+\tfrac16(J(2)+J(4))\le\cbar, \]
+\[ \cbar:=\tfrac{16}9\log2+\tfrac13\log3-\tfrac5{12}\log^22\quad(<1.3983,\ \text{informational}). \]
+$\cbar$ is van Dijk's constant for his function (our $\psi$ of \S\ref{sec:Cp}), $\frac{16}9\log2+\frac13\log3+\frac5{12}(1-\log^22)$, minus $\frac5{12}$:
+the $+\frac5{12}$ comes from the constant $\frac54$ in his $\int_b^\infty f$, which $g$, carrying no weight $w_\alpha$ (\S\ref{sec:rowweight}),
+does not have. Finally $\log(y+3)=\Ly+\log(1+3/y)\le\Ly+3/y$ (as $\log(1+x)\le x$ for $x\ge0$: otherwise $1+x=e^{\log(1+x)}>e^x\ge1+x$, since $e^x=\sum_kx^k/k!\ge1+x$ and $\exp$ is increasing on $[0,\infty)$, term by term \ftag{S7g}), so for $y>3$
+\begin{equation}\label{eq:H4.2}
+W(y)\le\tfrac16(\Ly+3/y)^2+c_6\le\tfrac16(\Ly+3/y)^2+\cbar. \tag{H4.2}
+\end{equation}
+The density $\kappa=\frac16$ is $\frac26$ (two classes) times the $\frac12$ of $\int\frac{\log t}t$. A mod-$30$ wheel
+would give $\kappa=\frac2{15}$; it is not used.
+
+\subsection[Legendre's formula and three bounds]{Legendre's formula \ftag{S3} and three bounds}\label{sec:legendre}
+
+Let $p$ be a prime and $n\ge1$.
+\begin{enumerate}
+\item[(L1)] $\sum_{m\le n}e_p(m)=\sum_{j\ge1}\lfloor n/p^j\rfloor$: count the pairs $(m,j)$ with $m\le n$, $j\ge1$,
+$p^j\mid m$ in two ways.
+\item[(L2)] With $\beta$ the largest $j$ such that $p^\beta\le n$, $\sum_{j=1}^\beta\lfloor n/p^j\rfloor\le
+\sum_{j=1}^\beta n/p^j=\frac{n(1-p^{-\beta})}{p-1}<\frac n{p-1}$ (Euclid IX.35); the terms with $j>\beta$ vanish.
+\item[(L3)] $\log n!\le\sum_{p\le n}\bigl(\sum_j\lfloor n/p^j\rfloor\bigr)\log p$. Each $m\le n$ is a product of
+primes (Euclid VII.31: descend to a prime factor, divide, repeat; existence only). Writing that product as
+$\prod_pp^{t_p(m)}$, $p^{t_p(m)}\mid m$ gives $t_p(m)\le e_p(m)$, so $\log m=\sum_pt_p(m)\log p\le\sum_pe_p(m)\log p$;
+sum over $m\le n$ and use (L1).
+\item[(L4)] $n\log n-n\le\log n!$, since $e^n=\sum_kn^k/k!\ge n^n/n!$ \ftag{S7a}.
+\end{enumerate}
+Uniqueness of factorisation is not used \ftag{S8}.
+
+\subsection{Statement and proof}\label{sec:h4proof}
+
+\begin{theorem}[H4]\label{thm:h4}
+Assume $\Hyp(q)$. Let $y\ge q/4$ be real with $\Ly\ge4$, and put
+\[ A:=\frac{y}{y-1}\cdot\frac5{6\sqrt q},\qquad
+K:=1+\tfrac16(\Ly+3/y)^2+c_6+\frac y{y-1}\Bigl[-\frac5{6\sqrt q}(\Ly^2-2\Ly)+\frac{6\Ly+4}{\sqrt{qy}}\Bigr]. \]
+Suppose $1-4AK>0$, and let $L_-:=\frac{2K}{1+\sqrt{1-4AK}}$ and $L_+:=\frac{1+\sqrt{1-4AK}}{2A}$, the roots of
+$Ax^2-x+K=0$. If $n>y$ is an integer with $L_-<\log n<L_+$, then some inert prime $p$ satisfies $y<p\le n$.
+\end{theorem}
+$K$ contains the explicit bound \eqref{eq:H4.2}; with $W(y)$ itself in its place the quantity is smaller, so this
+statement is the weaker, valid one.
+
+\begin{proof}
+Suppose no prime in $(y,n]$ is inert; then every prime in $(y,n]$ is non-inert ($q$ included if it lies there). By (L4), (L3) and (L2),
+\[ n\log n-n\le\sum_{p\le n}\Bigl(\sum_j\lfloor n/p^j\rfloor\Bigr)\log p\le n\sum_{p\le n}\frac{\log p}{p-1}=n\sum_{p\le n}g(p). \]
+Split at $y$: $\sum_{p\le y}g(p)\le W(y)$, and for every prime $l\in(y,n]$, all non-inert, since $t/(t-1)=1+\frac1{t-1}$ is decreasing (its derivative is $-1/(t-1)^2<0$),
+$g(l)=\frac l{l-1}\frac{\log l}l\le\frac y{y-1}\frac{\log l}l$. By \eqref{eq:H3.3} (\S\ref{sec:h3} assumes $q\ge11$; its $(y,n]$ form uses this only for $y>e$, and here $\Ly\ge4$) and, since $x\mapsto xe^{-x/2}$ is
+decreasing for $x\ge2$, $\frac{2\Ln}{\sqrt{qn}}\le\frac{2\Ly}{\sqrt{qy}}$ (as $\Ln>\Ly\ge4$),
+\[ \sum_{\substack{\text{non-inert}\\ y<l\le n}}\frac{\log l}l\le\frac5{6\sqrt q}\Ln^2-\frac5{6\sqrt q}(\Ly^2-2\Ly)+\frac{6\Ly+4}{\sqrt{qy}}. \]
+Dividing by $n$ and using \eqref{eq:H4.2}, $\Ln-1\le A\Ln^2+(K-1)$, i.e.\ $A\Ln^2-\Ln+K\ge0$. But $A>0$, $1-4AK>0$
+and $L_-<\Ln<L_+$ make $A\Ln^2-\Ln+K<0$.
+\end{proof}
+
+\paragraph{Size.} When $K>0$, $0<1-4AK<1$ and $L_-\in(K,2K)$. $K=\frac16\Ly^2+O(1)$ as $q\to\infty$ (with
+$\Ly=\lam+c_2$, \S\ref{sec:h8}), so $\log n$ is $\frac16\Ly^2$ up to a factor in $[1,2)$, which is $1+O(AK)$ when $AK$
+is small; and $L_+>\frac1{2A}=\frac35\sqrt q\,\frac{y-1}y$.
+
+\paragraph{$n>y$.} $K>\Ly$ suffices, since then $L_-\ge K>\Ly$. From the definition of $K$, using
+$\frac y{y-1}\frac5{6\sqrt q}=A$ and dropping the positive terms $\frac16\frac3y(2\Ly+\frac3y)$, $c_6$ \textup($c_6\ge
+\log2+\frac12\log3-\frac5{12}\log^22>0$ by Appendix~\ref{app:coarse}, as $J(2),J(4)>0$\textup), $2A\Ly$ and $\frac y{y-1}\frac{6\Ly+4}{\sqrt{qy}}$,
+$K\ge K_{\mathrm{low}}:=1+\Ly^2(\frac16-A)$. For $\sqrt q\ge100$ and $y\ge2$, $A\le\frac1{60}$, so $K\ge1+0.15\Ly^2$, and
+the quadratic $0.15\Ly^2-\Ly+1$ has roots $1.23$ and $5.44$ (to two decimals). So $q\ge10^4$ and $\Ly\ge6$ give $n>y$.
+
+\paragraph{The integer $n$.} Let $n$ be the least integer with $\log n\ge L_-+1$. Then $L_-<\Ln$, and $n<e^{L_-+1}+1$ gives $\Ln<L_-+1+\log(1+e^{-(L_-+1)})\le L_-+1+e^{-(L_-+1)}\le
+L_-+1.01$ when $L_-\ge4$ ($e^{-5}<0.01$). Put $L_{\max}:=L_-+1.01$. Here $A>0$ and $K>\Ly>0$ (previous paragraph), so $0<1-4AK\le1$, and $L_+-L_{\max}=\sqrt{1-4AK}/A-1.01$. Since $\sqrt x\ge x$ on $[0,1]$,
+$L_+-L_{\max}\ge(1-4AK)/A-1.01$, so $L_{\max}<L_+$ holds when $1-4AK\ge0.02$ and $1/A\ge51$. Here
+$1/A=\frac65\sqrt q\frac{y-1}y\ge51$ when $\sqrt q\ge42.6$ and $y\ge1000$; both follow from $q\ge10^4$
+(\S\ref{sec:h8}), so neither is a certified item. The other half of the pair, $1-4AK\ge0.02$, is condition (C2) of
+\S\ref{sec:h8}, certified in \S\ref{sec:cert-q0}.
+
+\paragraph{Not used, by design.} The mirror inequality $\sum_{p\le y}\lfloor y/p\rfloor\log p\le\log\lfloor
+y\rfloor!\le y\log y$, which uses Euclid VII.30 as well as VII.31, with $\sum_{p\le y}\log p\le\pi(y)\log y$ and $\pi(y)\le y/3+2$, gives $\sum_{p\le y}\frac{\log p}p\le\bigl(\frac43+\frac2y\bigr)\log y$, since $\lfloor y/p\rfloor\ge y/p-1$. As $\sum_p\frac{\log p}{p(p-1)}$ converges, the chain (L4), (L3), (L2) then gives $\log n-1\le\frac43\log y+O(1)$ whenever no prime lies in $(y,n]$, and so a prime in
+$(y,Cy^{4/3}]$. It is not used; its non-use is a choice, not evidence about this method (Reading of H4,
+\S\ref{sec:readings}).
+
+\noindent Ledger: S3 (L1--L3), S7a (L4), S7e, S7b, S7g ($\log(1+x)\le x$ in
+\eqref{eq:H4.2} and the choice of $n$), S8 (VII.31 only), H3 (the $(y,n]$ form, \S\ref{sec:h3}), S3b (the chain as a whole; both readings printed), S10a, S10b.

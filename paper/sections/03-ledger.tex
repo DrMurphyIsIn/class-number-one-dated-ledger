@@ -1,0 +1,189 @@
+\section{The ledger and the dates}\label{sec:ledger}
+
+This section dates the ingredients of the proof. The mathematics of \S\S\ref{sec:h1}--\ref{sec:glue} does not depend
+on it, and nothing in it is certified by the Lean development (\S\ref{sec:lean}).
+
+\subsection{The question and the criterion}\label{sec:criterion}
+The question is Green's, as passed on by Tao in the thread of the post ``An experimental AI-math challenge: using tenth
+discriminant bounds to explore arguments ruling out Siegel zeroes'' \cite{Thread}: ``what is the earliest year N in
+which one could give a self-contained proof of Gauss's conjecture that there is no tenth discriminant, using only results
+and concepts available in the literature up to year N?'' (698559). We answer a narrower question: for this
+proof, which year is each ingredient in print by, on the sources we have read as page images.
+
+The criterion we apply is the working distinction of comment 698615 (its two bullets are set in line here): ``There must still be room for new deductions
+and combinations: the challenge asks us to assemble a proof that was not actually known then. A reasonable working
+distinction is: \textbullet{} Combine historically available results, adapt them, and carry out routine estimates.
+\textbullet{} Count a substantial later theorem or method as a later ingredient, even when its proof is included. The
+boundary requires judgment, especially for a new construction tailored to the problem. But reconstructing a recognizable,
+general-purpose prime-distribution theorem is a strong example of Ben's objection.'' The same comment adds: ``Merely changing the date to 1874 would be premature: the determinant construction and other substantive ingredients deserve the same scrutiny''. The working distinction is a convention of the thread,
+posted as a reply written by an AI system (the comment opens ``Codex is quite contrite:'' and continues ``I think Ben's objection is sound, and it exposes a flaw in my justification of the 1830 claim.''), and neither Green nor Tao replied to it in the snapshot we read. It is not a standard of the history of mathematics, and we use it because it is the one the thread
+uses. We read it together with its sharpened form in the write-up that 698649 announces (698650 corrects its link), whose criterion is quoted in (i) of \S\ref{sec:S0}.
+
+\subsection{Rules of the ledger}\label{sec:rules}
+The ledger follows rules R1--R7 of the plan of record (Appendix~\ref{app:record}, (b)). A reader needs four consequences.
+A row is CITED only from a title page and content pages read as page images, with the imprint transcribed; the
+academy year, a reading date or a reprint is never the printed year (R1--R3). Secondary works and OCR locate a
+passage and are never evidence (R3). An absence is recorded as not found with its search record, the edition, the
+pages read and the search terms, and never from OCR alone (R4); this paper therefore says `not found on the pages
+read', and never that a property is absent from a work. A row is ROUTINE only if this paper contains its complete
+proof, every ingredient of that proof is a CITED row, Euclid, or a ROUTINE row that itself meets these conditions, and the row says why the step is routine under
+698615 (R5). Statuses: CITED, ROUTINE, NOT FOUND, NOT USED (row S4c, an optional route the proof does not take; its theorem pages were located by OCR only, and it carries no date) and JUDGMENT (row S0, \S\ref{sec:S0}); a row may also be NAMED, a
+result with a standard attribution whose proof this paper supplies (Legendre's formula, S3; the vanishing-determinant
+converse, S2c). A ROUTINE row may carry a CITED \emph{anchor}: a printed statement of the step, of the step in a narrower setting that this paper's proof extends, or of a related rule (for S9c, Lagrange's bound on the number of distinct roots modulo a prime; for S9b, Descartes's factor theorem; for S6b, Hudde's rule for equal roots). An anchor records what was in print; it is not a claim about who made the step.
+
+\paragraph{Three dates.} Each row carries three dates, and the paper states them only together.
+\emph{Lenient}: the imprint if the row is CITED; if it is ROUTINE, the latest of its anchor's imprint, if it has one, and the lenient dates of the rows its proof uses.
+\emph{Cited}: as lenient, except that a NAMED row takes the imprint of the earliest source found for that result: for S3, the earliest printing of Legendre's formula found; for S2c, whose row requires a proof, the earliest printed proof found of the converse that covers vanishing minors (earlier printed statements of the converse without such a proof, \S\ref{sec:setting-rows}, do not date it).
+\emph{Strict}: as cited, except that a row with a recorded strict reading takes that reading's date: S3b, the lower half
+of Mertens's first estimate (1874 as found; 1852 if Chebyshev's memoir of 1852 is collected and accepted); S9, computation in a field of $p^2$ elements, Galois (1830); and S0, which
+under its strict reading gives no date. A ROUTINE row also takes, in the cited and in the strict column, the latest date in that column among the rows its proof uses, when that is later: so S3b's cited date is S3's 1808, and S4b and S6b carry the strict 1830 of S9. The readings behind this rule are listed in Appendix~\ref{app:record}, (c). $N_{\rm lenient}$, $N_{\rm cited}$ and $N_{\rm strict}$ are the maxima of the
+three columns, computed by hand from the ledger and recomputed independently (R6).
+
+\subsection{The readings of H4 and H5}\label{sec:readings}
+Both readings of each step are printed; every date below is conditional on them.
+
+\paragraph{Reading of H4.} H4's chain,
+$n\log n-n\le\log n!\le\sum_p\bigl(\sum_j\lfloor n/p^j\rfloor\bigr)\log p\le n\sum_{p\le n}\frac{\log p}{p-1}$, is the
+lower half of Mertens's first estimate, proved by the factorial method that 698615 describes (``Writing its proof out using factorials and elementary calculus''). Our own earlier paper \cite{Entry2} proves the same chain in its subsection `Chebyshev-type prime estimates' (its Lemma~2, lower bound; its Lean module \texttt{ELEM.Primes.Mertens}). Without the word `inert' it gives, for every $y$, a prime in
+$(y,\exp(\frac16(\log y)^2+O(1))]$: for $y>3$, if no prime lies in $(y,n]$, the chain, the bound $\sum_{p\le y}\frac{\log p}{p-1}\le W(y)$ of \S\ref{sec:wheel} and \eqref{eq:H4.2} give $\log n-1\le\frac16(\Ly+3/y)^2+\cbar$, where $\Ly=\log y$ and $\frac16(\Ly+3/y)^2=\frac16\Ly^2+\Ly/y+\frac3{2y^2}$ with $\Ly/y\le1/e$; for $y\le3$ any $O(1)$ constant above $\log5$ will do.
+\begin{itemize}
+\item[(A)] \emph{Lenient reading.} H4 is a routine estimate under the first bullet of 698615. It uses one factorial, with
+no cancelling combination of factorials and no bound for $\theta$ or $\psi$; it uses one side of the estimate only
+(698615's objection names the two-sided $\sum(\log p)/p=\log m+O(1)$); and it is applied only to inert primes under the
+class-number-one hypothesis. Van Dijk's own lower bound (H7: van Dijk's identity $\sum_lV_l\log l=\Lambda_p$, of which this paper uses only $\Lambda_p\le\sum_lV_l\log l$, Legendre's
+formula and bounds derived from it, and the integer sum over $6j\pm1$ for $C_p(\alpha)$) uses the same devices, so his date of 1808 already needs this reading. We do not
+argue from the weakness of H4's output: the same inputs, with the mirror inequality and $\pi(y)\le y/3+2$, give a prime
+in $(y,Cy^{4/3}]$ (\S\ref{sec:h4}, `Not used, by design'). H4 is weak by choice, not by method.
+\item[(B)] \emph{Strict reading.} H4 reconstructs ``a recognizable, general-purpose prime-distribution theorem''
+(698615), the lower half of Mertens's first estimate. It is then a later ingredient although its proof is
+included, and its date is that of the earliest printed source found of the inequality (S3b: Mertens 1874, or Chebyshev 1852
+if collected and accepted; cf.\ 698611). Read as a rule about method (any use of $\log r!=\sum_pe_p(r!)\log p$ to bound
+a sum over primes), (B) also reaches van Dijk's H7, and every version of this architecture then takes at least the date of that method, a date the ledger does not record.
+Read as a rule about recognizable results, it leaves H7 unaffected, since H7 states no prime-distribution inequality.
+\end{itemize}
+H4 is a Legendre-identity argument. A reader who counts any bound for a prime sum through $\log n! = \sum_p e_p(n!)\log p$
+as Chebyshev's or Mertens's method should read our date as that of S3b.
+
+\paragraph{Reading of H5.} The determinant construction and its nonvanishing argument are the core of the proof. The
+construction is, in the words of 698809, ``the determinant approach originating in OpenAI's manuscript, using Green's
+derivative variant and van Dijk's finite-field rank argument'', with Kerr's and Barreto's simplifications
+\cite{vDfrob}; the nonvanishing argument takes a polynomial in $x$ and $x^p$,
+derivatives kill $x^{ps}$ because $ps\equiv0\pmod p$, and $p$ roots of multiplicity $S$ are set against degree
+$<pS$ (\S\ref{sec:h5}). All derivatives are ordinary derivatives of polynomials with coefficients in $\cO$, taken in characteristic~$0$ and reduced modulo $p$ afterwards \cite[p.~2]{vD}.
+\begin{itemize}
+\item[(A)] It is a new construction tailored to the problem, built from eighteenth-century determinant facts (Cramer,
+Vandermonde, Laplace; S2a, S2b), Lagrange's root bound transposed to pairs of integers modulo $p$ (S9), and Hudde's derivative
+test and Leibniz's rule (S6). 698615 leaves room for this: ``The boundary requires judgment, especially for a new
+construction tailored to the problem''.
+\item[(B)] It is a substantial later method: the auxiliary-polynomial or interpolation-determinant method, with a
+Stepanov-type nonvanishing step. In the thread, 698892 calls it ``the interpolation-determinant method''; our own
+comment 698692 says ``The determinant proof of class number one formalizes an argument from the polynomial method''
+; and the parallel paper credited in 698463 names a Stepanov-type nonvanishing lemma in its title (\S\ref{sec:S0}). 698649 and the
+write-up it announces (whose \S1 criterion is quoted in (i) of \S\ref{sec:S0}) take reading (B).
+\end{itemize}
+
+\subsection{The construction judgment S0}\label{sec:S0}
+Row S0 records a judgment, not a source: the derivative-determinant construction (Green's derivative determinant, van
+Dijk's finite-field rank argument, Frobenius divisibility, factorial row weights) is work of 2026, claimed as a new
+deduction and combination under the first bullet of 698615, not as ``a substantial later theorem or method'' under the
+second. It attaches to H5 and H7 as a whole.
+
+\paragraph{(i) The contrary judgment.} The only judgment in the thread that applies the criterion to a determinant
+route goes against us. Comment 698649 reports a rerun ``instructing it that rederiving modern tools was cheating'', which produced variants
+dated 1874 (Mertens) and 1852 (Chebyshev): ``But both relied on the particular determinant construction, which we (Codex and I) concluded did not meet the revised historical criterion.''. The write-up that followed \cite{th1891} supports Pratt's $N\le1891$ (698625: Weber, \emph{Elliptische Functionen und algebraische
+Zahlen} \cite{Weber1891}, \S\S92--95) under its \S1 criterion, which says: ``Substantial general results and organizing methods must
+have been published by the proposed date. New applications, deductions for the particular problem, and completions of an
+existing argument using its existing method are allowed. Merely deriving a substantial later method from older
+foundations does not backdate that method. This last distinction disqualifies the determinant route in an earlier
+reconstruction of this project as an answer to the present historical question; that route is not used here.''
+
+\paragraph{(ii) What the construction does not use.} Hadamard's inequality (the upper bound is the Leibniz expansion and
+the triangle inequality, \S\ref{sec:leibniz}); Siegel's lemma (no auxiliary polynomial is chosen by a pigeonhole
+count: the matrix is written down); any zero or multiplicity estimate beyond the one-variable root count in $\cO/p\cO$
+(Lemma~\ref{lem:S9bc}, with Lemma~\ref{lem:S6b}); the Hermite interpolation theorem (the paragraph after the proof of Proposition~\ref{prop:h5}); and
+any $L$-function.
+
+\paragraph{(iii) What it resembles.} The construction resembles the general methods of Thue, Siegel, Gelfond, Laurent,
+Stepanov and Dobrowolski (the last after Pescador's comparison, quoted in (v)) (we name these methods without citing a work for each; for Laurent, Stepanov and Dobrowolski see \cite{Laurent1991,Stepanov1969,Dobrowolski1979}, none of which we have read): an auxiliary
+determinant, a nonvanishing argument by counting roots with multiplicity, and an arithmetic lower bound set against an
+analytic upper bound. Those are general methods, and this proof cites no lemma of any of them: its nonvanishing step is the one-variable root count of Lemmas~\ref{lem:S6b} and~\ref{lem:S9bc}, proved here from the rows of \S\ref{sec:rows}. Pescador's paper reads that count as Stepanov's ((v) below); whether a construction of that shape is itself a later method is the question on which S0 records a judgment, and the ledger dates rows, not resemblances.
+
+\paragraph{(iv) The dates are conditional.} All three dates of \S\ref{sec:dates} are conditional on S0.
+A reader who counts the determinant construction as a later method gets no date below 1891 from this paper.
+
+\paragraph{(v) The Stepanov-type reading.} The nonvanishing step can be read as Stepanov's method in one variable
+(Stepanov 1969 \cite{Stepanov1969}): an auxiliary polynomial in $x$ and $x^p$ that vanishes to high order at many
+points, against a degree bound. Pescador's parallel paper \cite{Pescador} reads it so. It names its method in its title, ``Landau--Siegel
+zeros and a Stepanov-type nonvanishing lemma'', and calls its root count ``the multiplicity count of Stepanov's method''.
+It reports that the earlier determinant proof ``is an interpolation-determinant argument'' after Laurent, ``as in
+Dobrowolski's work on Lehmer's problem'', and says that van Dijk ``proves nonvanishing by the same root count''.
+
+\paragraph{Lineage.} The construction is 2026 work, and this paper claims no novelty for it.
+It begins with ``the determinant approach originating in OpenAI's manuscript'' (698809). The lineage runs through Kerr's and Barreto's simplifications \cite{vDfrob}, Green's derivative determinant, van Dijk's
+finite-field rank argument \cite{vDfrob} and his 1808 assembly \cite{vD}, with Pescador's parallel argument (698463,
+698508), Silberman's inertness observation (698449) and Pratt's norm-count and auxiliary-prime suggestion (698476)
+\cite{Thread}.
+
+\subsection{The rows}\label{sec:rows}
+The table lists the rows of the ledger file of record with the property as used, its status and its three dates; the sources, imprints, page images with their md5s, quotations and translations are in that file and its manifest (Appendix~\ref{app:record}, (a)). The series for $-\log(1-x)$ that gives $\log2$, the bounds $\log(1+x)\le x$ and $\log(1-x)\ge-x/(1-x)$, the triangle inequality for complex numbers, the functional laws of $\exp$ and $\log$, and the derivatives $de^x=e^x\,dx$ and $d\log x=dx/x$ with the linear, quotient and chain rules of differentiation have the rows S7f, S7g, S5b, S10a and S10b. The Chinese remainder count of \S\ref{sec:sieve} is informational: no step uses it.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} c c c@{}}
+\toprule
+Row & Property used & Status & Lenient & Cited & Strict \\ \midrule
+\endhead
+S0 & the construction judgment (\S\ref{sec:S0}) & JUDGMENT & \multicolumn{3}{c}{conditions all three; none under (B) of H5} \\
+S1a & equivalent forms represent the same numbers (Lagrange) & CITED (sufficiency ROUTINE) & 1775 & 1775 & 1775 \\
+S1b & reduction to $|b|\le a,c$ (Lagrange) & CITED (ordering ROUTINE) & 1775 & 1775 & 1775 \\
+S1c & the general form with odd middle coefficient & CITED & 1775 & 1775 & 1775 \\
+S2a & Leibniz expansion with the sign rule (Cramer) & CITED & 1750 & 1750 & 1750 \\
+S2b & alternation and multilinearity in the rows & CITED & 1776 & 1776 & 1776 \\
+S2c & zero determinant gives a row relation (Lemma E) & ROUTINE, NAMED & 1776 & 1864 & 1864 \\
+S3 & Legendre's formula $\sum_{m\le n}e_p(m)=\sum_{j\ge1}\lfloor n/p^j\rfloor$, and its bounds & ROUTINE, NAMED (identity) & 1685 & 1808 & 1808 \\
+S3b & $\log n-1\le\sum_{p\le n}\frac{\log p}{p-1}$ (H4's chain) & ROUTINE; strict reading (B) of H4 & 1748 & 1808 & 1874 \\
+S4a & Fermat's theorem by the binomial proof (Euler) & CITED & 1741 & 1741 & 1741 \\
+S4b & $z^l\equiv\conj z\pmod{l\cO}$ at inert $l$ & ROUTINE & 1770 & 1770 & 1830 \\
+S4c & Euler's criterion (optional; not used) & NOT USED & -- & -- & -- \\
+S5 & arithmetic of $\cO$ and the multiplicative norm & ROUTINE, CITED anchor & 1770 & 1770 & 1770 \\
+S5b & triangle inequality for complex numbers (Euclid I.20, I.47; S5) & ROUTINE & 1770 & 1770 & 1770 \\
+S6a & general Leibniz rule for derivatives of a product & CITED (stated, not proved) & 1774 & 1774 & 1774 \\
+S6b & multiplicity from vanishing derivatives (Hudde anchor) & ROUTINE, CITED anchor & 1774 & 1774 & 1830 \\
+S7a & exponential series; $e^n\ge n^n/n!$ & ROUTINE, CITED anchor & 1748 & 1748 & 1748 \\
+S7b & antiderivatives; integration by parts & ROUTINE, CITED anchor & 1768 & 1768 & 1768 \\
+S7c & monotone sum against an integral & ROUTINE (anchor not collected) & 1768 & 1768 & 1768 \\
+S7d & partial summation by the integral identity & ROUTINE & 1768 & 1768 & 1768 \\
+S7e & convexity inequality by integrating twice; chord form (FTC) & ROUTINE & 1768 & 1768 & 1768 \\
+S7f & series of $-\log(1-x)$ and its tail (Euler) & ROUTINE, CITED anchor & 1748 & 1748 & 1748 \\
+S7g & $\log(1+y)\le y$ ($y\ge0$); $\log(1-x)\ge-x/(1-x)$ ($0\le x<1$) & ROUTINE & 1748 & 1748 & 1748 \\
+S8 & Euclid VII.30 and VII.31 & CITED & 1685 & 1685 & 1685 \\
+S9a & inverses modulo an inert prime & ROUTINE & 1770 & 1770 & 1830 \\
+S9b & factor theorem over $\cO/p\cO$ (Descartes anchor) & ROUTINE, CITED anchor & 1770 & 1770 & 1830 \\
+S9c & root bound over $\cO/p\cO$ (Lagrange anchor) & ROUTINE, CITED anchor & 1770 & 1770 & 1830 \\
+S10a & functional laws of $\exp$ and $\log$ (Euler, \emph{Introductio}, ch.~VI); $\exp$, $\log$ increasing (ROUTINE) & CITED & 1748 & 1748 & 1748 \\
+S10b & $de^x=e^x\,dx$, $d\log x=dx/x$; linear, quotient, power and chain rules (Euler 1755) & CITED & 1755 & 1755 & 1755 \\
+\midrule
+max & & & 1776 & 1864 & 1874 \\
+\bottomrule
+\end{longtable}
+\end{center}
+Printed years follow the imprints, not the academy years: Lagrange's memoir is in the Berlin volume for 1773, printed
+1775 (S1a--S1c); Vandermonde's and Laplace's memoirs are in the Paris volume for 1772, second part, printed 1776 (S2b);
+Lagrange's root bound is in the Berlin volume for 1768, printed 1770 (S9c); Lagrange's statement of the general Leibniz
+rule is in the Berlin volume for 1772, printed 1774 (S6a); Euler's binomial proof of Fermat's theorem is in the
+Commentarii for 1736, printed 1741 (S4a). The rows' sources are cited as follows: S1a--S1c \cite{Lagrange1773}; S2a \cite{Cramer1750}; S2b \cite{Vandermonde1772,Laplace1772}; S2c \cite{Baltzer1864}; S3 \cite{Legendre1808}; S3b \cite{Mertens1874}; S4a \cite{Euler1741}; S5 \cite{Euler1770}; S6a \cite{Lagrange1772}; S6b \cite{Hudde1659}; S7a \cite{Euler1748}; S7b \cite{Euler1768}; S8 \cite{Euclid}; S9b \cite{Descartes1637}; S9c \cite{Lagrange1768}.
+
+\subsection{The rows that set the dates}\label{sec:setting-rows}
+The works named below, other than Leibniz's memoir of 1710 and Chebyshev's of 1852, which were not collected, are \cite{Cramer1750,Bezout1764,Vandermonde1772,Laplace1772,Lagrange1772,Bezout1779,Legendre1798,Legendre1808,Legendre1785,Cauchy17,Scherk1825,Jacobi1841,Peacock1845,Baltzer1857,Baltzer1864,Mertens1874}.
+\paragraph{Row S2b and the lenient column.} $N_{\rm lenient}=1776$ (S2b: Vandermonde and Laplace, \emph{Histoire de l'Acad\'emie royale des sciences}, ann\'ee 1772, seconde partie, imprint 1776), under Readings A of H4 and H5. Every ingredient has an evidenced source printed by 1776; the general Leibniz rule (S6a) is stated, not proved, by Lagrange, \emph{Nouveaux M\'emoires de l'Acad\'emie royale} (Berlin), ann\'ee 1772, imprint 1774, p.~185 (inferred; no folio is printed). $N_{\rm lenient}$ is 1775 only if S2b, for the unknowns' index, is found in the parts of Bezout (ann\'ee 1764) or Cramer (1750) not read as page images; Bezout pp.~288--295 and Cramer's Appendice pp.~657--660 were read without a find. Alternation in the rows (a change of sign when two are exchanged, and zero when two are equal) is stated for either index by Vandermonde (pp.~518, 522), who verifies the sign rule for two, three and four letters and declines a general proof; Laplace, in the same volume, states and proves both parts for the letters, which are this paper's rows (pp.~297--298; the attribution of these pages to Laplace rests on a locator, and p.~267, where the memoir opens, is not collected). Multilinearity in the rows rests on S2a: each term of the expansion contains exactly one entry of each row and of each column (Cramer 1750, p.~658). Lagrange attributes the general Leibniz rule to Leibniz; Leibniz's memoir of 1710 was not collected.
+
+\paragraph{Row S2c and the cited column.} $N_{\rm cited}=1864$, set by row S2c: the paper proves the vanishing-determinant converse itself (Lemma~E, by elimination), and as a NAMED result its cited date is the imprint of the earliest printed proof found that covers vanishing minors: Baltzer, \emph{Theorie und Anwendung der Determinanten}, 2nd ed.\ (Leipzig 1864), \S8,~3,~III, p.~62, a proof by bordered determinants, whose footnote credits the treatment of this case to Kronecker. $N_{\rm cited}$ is earlier, but not below the S3 date, if such a proof printed before 1864 is found in a source, or on pages, not read as page images; none was found, on the pages read, in Cramer 1750, Bezout ann\'ee 1764, Laplace and Vandermonde ann\'ee 1772~II (1776), Bezout 1779, Cauchy (\emph{Journal de l'\'Ecole polytechnique}, cahier~17, pp.~69--73), Scherk 1825 (pp.~53, 54, 57), Jacobi 1841 (pp.~292--304, \S7 included), Baltzer's first edition (1857, pp.~27--32 and 35--36) or Peacock, \emph{A Treatise on Algebra}, vol.~II (1845, pp.~366--386). No author is printed on the cahier~17 pages, their attribution to Cauchy rests on a locator, and p.~29, where the memoir opens, is not collected. The S3 date is 1808: the imprint of the earliest printing of Legendre's formula found (\emph{Essai sur la th\'eorie des nombres}, 2nd ed., ``15 Octobre 1808'', Introduction art.~XVI, pp.~8--9). The formula was not found on the pages of the first edition (Paris, an VI $=$ 1798) read as page images (the table of contents, the errata, the Introduction pp.~1--20, pp.~21--29, the Additions pp.~463--466 and the OCR-candidate pages listed in ledger row S3), nor in Legendre's ann\'ee-1785 memoir (imprint 1788) at p.~465 and pp.~507--559 (art.~IV entire); the rest of both printings was searched by OCR only. The S3 date is 1798 or 1788 if the formula is found anywhere in those printings, on page images. Earlier statements without such a proof were found: Cramer (1750, p.~659) states the converse for the general system and gives as its reason that the fractions $0/0$ are indeterminate, a statement that can fail when every minor of order $n-1$ vanishes; Bezout (1779, pp.~177--181) asserts a relation among the equations when a line vanishes, and supports the three-equation case by a minor solution that is zero when every $2\times2$ minor of the first two equations vanishes. This paper proves Lemma~E by elimination, after Baltzer 1864 for the result, not by his bordered-determinant method. The bounds the proof takes from Legendre's formula are proved here and carry no NAMED date.
+
+\paragraph{Row S3b and the strict column.} $N_{\rm strict}=1874$, set by the strict reading of H4 (S3b: the inequality $\log n-1\le\sum_{p\le n}\frac{\log p}{p-1}$ counted as part of Mertens's first estimate): Mertens, J.\ reine angew.\ Math.\ 78, p.~49, prints the inequality as the upper limit of his bracket for $\log n-\sum\frac{\log p}p$ ($n\ge5$); p.~48 compares $\log n!$ with the prime factorisation. 1864 if Chebyshev 1852 is collected and accepted (S2c then sets the maximum). Mertens writes $q$ for the prime and $l$ for $\log$, and his sums run over the primes up to $n$; his upper limit gives the inequality after summing the geometric series, and H4 applies it only at $n\ge55$.
+
+All three dates are conditional on S0. Under Reading B of H5 (the determinant construction counted as a later method) the paper gives no date.
+
+\subsection{Dates of record}\label{sec:dates}
+The dates of record are the maxima of the three columns of the table in \S\ref{sec:rows}:
+N\_lenient = 1776 under Readings A of H4 and H5; N\_cited = 1864 (the earliest printed proof found of the vanishing-determinant converse covering vanishing minors; earlier, but not below 1808, if one printed before 1864 is found in a source not read as page images) and N\_strict = 1874 (1864 if Chebyshev 1852 is collected and accepted); all three are conditional on S0, and under Reading B of H5 there is no date.
+
+None of these dates is a claim of optimality in any sense, or a claim that anyone in the period could or would have
+found the proof (\S\ref{sec:intro}, `What is not claimed').

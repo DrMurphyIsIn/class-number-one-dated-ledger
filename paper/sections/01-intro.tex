@@ -1,0 +1,68 @@
+\section{Introduction}\label{sec:intro}
+
+The class number one problem for positive definite forms asks for the negative discriminants whose
+primitive forms make up a single class. For fundamental discriminants the answer is the nine values of
+the main theorem below. Van Dijk \cite{vD} gave a short argument whose
+ingredients are elementary: Lagrange's reduction, Fermat's little theorem in a quadratic order, a
+determinant of derivatives of monomials, and real-variable estimates. This paper gives a complete version of that argument with one step changed, a ledger that gives an ingredient a date only from a
+collected page image, and a formal proof in Lean.
+
+\paragraph{The argument in brief.} Suppose $-q$ is fundamental with $q>8$ and one class. Then $q$ is a prime,
+$q\equiv 3\pmod 8$, every prime $l$ with $4l<q$ is inert, and every non-inert prime is a value of the
+principal form at an argument with nonzero second coordinate (\S\ref{sec:h1}). In the order
+$\cO=\mathbb Z+\mathbb Z\omega$, $\omega=(1+\sqrt{-q})/2$, an inert prime $l$ satisfies $z^l\equiv\conj z \pmod{l\cO}$
+(\S\ref{sec:h2}). The non-inert primes are sparse (\S\ref{sec:h3}), so an inert prime $p$ exists in a range
+$(y,n]$ fixed in advance (\S\ref{sec:h4}). At that $p$ we form the $pS\times pS$ matrix of derivatives of the
+monomials $x^ry^s$ at $p$ points $(z_i,\conj{z_i})$ of $\cO$, with $S=\lfloor p/40\rfloor$. Its determinant
+$\Delta$ is not divisible by $p$ (\S\ref{sec:h5}). The Leibniz expansion bounds $\log|\Delta|$ above
+(\S\ref{sec:h6}); every inert $l<p$ divides $\Delta$ to a high power, which bounds it below
+(\S\ref{sec:h7}). For $q\ge\Qz$ the two bounds contradict each other (\S\ref{sec:h8}). For $8<q<\Qz$ a sieve
+leaves only $11,19,43,67,163$ (\S\ref{sec:sieve}); with $3,4,7,8$ these are the nine, and Lagrange's reduction shows that each of the nine has one proper class (\S\ref{sec:converse}).
+
+\paragraph{What is changed from van Dijk.} One step of the argument is changed: the inert prime is located by a
+factorial count over a mod-$6$ wheel, H4, in place of van Dijk's central-binomial step. The other changes are these. The upper and lower bounds are kept as functions of $p$ and $q$ instead of numerical
+constants on a fixed range, and are compared uniformly in $q$ (\S\ref{sec:h8}); \S\ref{sec:constants} lists
+every constant that differs from van Dijk's, with its reason. The Frobenius congruence in $\cO$ is proved by an
+explicit inverse and a root count (\S\ref{sec:h2}), not by Euler's criterion. The step from linearly
+independent derivative rows to a nonzero determinant is proved by row reduction (Lemma~\ref{lem:E}).
+
+\paragraph{Context remark} (not a claim of optimality, and not an `earliest' claim). The equivalence and reduction of binary quadratic forms that our statement uses are Lagrange's (`Recherches d'arithm\'etique', Nouv.\ M\'em.\ Berlin, ann\'ee 1773; imprint per rows S1a--S1c of \S\ref{sec:rows}).
+Lagrange's equivalence admits substitutions of determinant $\pm1$. For one class this makes no difference, because the principal form has an improper automorph (row S1c).
+The analytic core uses one hypothesis: every prime that is not inert is represented by the principal form. An equivalent property is that every prime dividing a value of $x^2+xy+\frac{q+1}4y^2$ with coprime arguments is itself such a value.
+We make no claim about when the problem could first have been posed.
+
+\paragraph{What is NOT claimed.}
+(i) Optimality or `earliest' in any sense, including `within a year of when the statement could first be made'.
+
+(ii) That anyone in the 18th century could or would have found the proof.
+
+(iii) Anything about Siegel zeros.
+
+(iv) That the proof is `Chebyshev-free' in a standard sense. Six-digit numbers are comment numbers of the thread \cite{Thread}. The term is judged under the 698615 working
+distinction, an AI-drafted thread convention that neither Green nor Tao answered in the thread as saved on 17 November 2026 \cite{Thread}. One participant
+(with an AI system), applying a sharpened form of it (comment 698649; \cite{th1891}, \S1), rejected determinant
+routes. Our lenient and cited dates hold only under Readings A of H4 and H5, and our strict date is set by the strict reading of H4; every date is conditional on the construction judgment S0 (\S\ref{sec:S0}), under Reading B of H5 there is no date, and all readings and dates are printed (\S\ref{sec:readings}, \S\ref{sec:dates}).
+
+(v) That the Lean proof certifies any date. The kernel checks the mathematics; the 3c audit of \S\ref{sec:lean} checks constant names only.
+
+(vi) That van Dijk's 1808 dating is wrong. This paper changes one step of his proof and inherits the rest of his
+historical case.
+
+(vii) Novelty of the architecture. The construction is 2026 work:
+\begin{itemize}
+\item the determinant approach ``originating in OpenAI's manuscript'' (comment 698809; reference [1] of \cite{vDfrob});
+\item Kerr's and Barreto's simplifications (references [2] and [4] of \cite{vDfrob});
+\item Green's derivative determinant;
+\item van Dijk's finite-field rank argument;
+\item Pescador's parallel argument (comments 698463 and 698508);
+\item Silberman's inertness observation (comment 698449);
+\item Pratt's norm-count and auxiliary-prime suggestion (comment 698476);
+\item van Dijk's 1808 assembly.
+\end{itemize}
+Van Dijk's AI statements are quoted verbatim: ``Through discussions with GPT-6 Astra and Opus 5.5, we construct a proof of Gauss's class-number-one conjecture [1] from ingredients published by 1808, specializing the Frobenius determinant argument [6]'' \cite{vD}; ``The argument was discovered in discussions with GPT-6 Astra and Opus 5.5 and the new arguments should be attributed to these models'' \cite{vDfrob} (the bracketed numbers in the first quotation are that paper's own references).
+H4 was proposed by an AI session of this team and is disclosed as such. Each credit is given at the point of use.
+
+\paragraph{Organisation.} \S\ref{sec:statement} states the theorem and the hypothesis used by the analytic
+core. \S\ref{sec:ledger} is the ledger and the dates. \S\S\ref{sec:h1}--\ref{sec:glue} are the proof.
+\S\ref{sec:constants} lists the constants, \S\ref{sec:certificates} the two machine certificates, and
+\S\ref{sec:lean} the Lean formalization. Ledger rows are cited in brackets, e.g.\ \ftag{S9a}.

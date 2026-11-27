@@ -1,0 +1,108 @@
+# Build the proof (formalization/) from a clean checkout and check the axioms of its three target theorems.
+# Mathlib and its pinned dependencies are cloned from git at the revisions in lake-manifest.json, and Mathlib's
+# compiled files come from Mathlib's official build cache. The project's own modules are compiled from source.
+# NOT a Comparator run and not the checks of record: see README.md, "What was checked, and how far each check goes".
+name: formalization
+
+on:
+  push:
+    paths:
+      - "formalization/**"
+      - "MD5SUMS.txt"
+      - ".github/workflows/formalization.yml"
+  pull_request:
+    paths:
+      - "formalization/**"
+      - "MD5SUMS.txt"
+      - ".github/workflows/formalization.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: The 77 files of formalization/ are the listed files, and no other file is there
+        working-directory: .
+        run: |
+          set -euo pipefail
+          grep -E '^[0-9a-f]{32}  formalization/' MD5SUMS.txt > lean77.md5
+          test "$(wc -l < lean77.md5)" -eq 77
+          md5sum -c --quiet lean77.md5
+          diff <(cut -c35- lean77.md5 | LC_ALL=C sort) <(git ls-files formalization | LC_ALL=C sort)
+          rm lean77.md5
+
+      - name: Install elan (v4.2.4, checksum-pinned)
+        env:
+          ELAN_VERSION: v4.2.4
+          ELAN_SHA256: 42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
+        run: |
+          curl -sSfL "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz" -o elan.tar.gz
+          echo "${ELAN_SHA256}  elan.tar.gz" | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          rm elan-init elan.tar.gz
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show the toolchain and the memory of the runner
+        run: |
+          cat lean-toolchain
+          lean --version
+          lake --version
+          free -g
+
+      - name: Fetch the Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build the two modules that hold the two forms of the theorem
+        run: |
+          set -o pipefail
+          lake build +HIST1.Main +HIST1.Forms.Lagrange 2>&1 | tee build.log
+
+      - name: Axioms of the three target theorems
+        run: |
+          set -uo pipefail
+          # Each report comes from a file whose only import is one module of the proof. Never import
+          # HIST1Challenges or HIST1NegControls here: they declare a theorem of the name
+          # HIST1.forms_classNumber_eq_one_iff.
+          : > axioms.out
+          check() {
+            printf 'import %s\n\n#print axioms %s\n' "$1" "$2" > AxiomCheck.lean
+            lake env lean AxiomCheck.lean > one.out 2>&1
+            rc=$?
+            cat one.out | tee -a axioms.out
+            [ "$rc" -eq 0 ] || { echo "FAIL: lean exited $rc for $2"; return 1; }
+            norm=$(tr -d ' \t\r\n' < one.out)
+            std='(propext|Classical\.choice|Quot\.sound)'
+            name=$(printf '%s' "$2" | sed 's/\./\\./g')
+            printf '%s\n' "$norm" | grep -qxE "(info:[^']*:[0-9]+:[0-9]+:)?'${name}'dependsonaxioms:\[${std}(,${std})*\]" \
+              || { echo "FAIL: the output is not exactly one list of standard axioms for $2"; return 1; }
+            echo "OK: $2 depends only on standard axioms"
+          }
+          check HIST1.Main HIST1.forms_classNumber_eq_one_iff
+          a=$?
+          check HIST1.Forms.Lagrange HIST1.forms_classNumber_eq_one_iff_lagrange
+          b=$?
+          check HIST1.Glue HIST1.Glue.lt_Q0_of_hyp
+          c=$?
+          rm -f one.out
+          [ "$a" -eq 0 ] && [ "$b" -eq 0 ] && [ "$c" -eq 0 ]
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: formalization-logs
+          path: |
+            formalization/build.log
+            formalization/axioms.out
+          if-no-files-found: ignore

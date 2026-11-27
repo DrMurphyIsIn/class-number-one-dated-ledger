@@ -1,0 +1,17 @@
+\section{The coarse numerical bounds}\label{app:coarse}
+
+Only the following bounds are used in proofs; six-digit values elsewhere are informational.
+
+\begin{enumerate}
+\item[(i)] $0.69<\log2<0.70$. $\log2=\sum_{k\ge1}\frac1{k2^k}$ (for $0\le x<1$, $-\log(1-x)=\sum_{k\ge1}x^k/k$, Euler's series of $\log(1+x)$ with $x$ replaced by $-x$; for $N>n\ge0$, $\sum_{k=n+1}^{N}\frac{x^k}k\le\frac1{n+1}\sum_{k=n+1}^{N}x^k\le\frac{x^{n+1}}{(n+1)(1-x)}$ (Euclid IX.35), so the tail after $k=n$ is at most $\frac{x^{n+1}}{(n+1)(1-x)}$; here $x=\frac12$). Its partial sum to $k=6$ is
+$\frac{1327}{1920}>0.6911$, and the tail after $k=6$ is at most $\frac{2^{-7}}{7\cdot\frac12}=\frac1{448}<0.0023$, so
+$\log2\le\frac{1327}{1920}+\frac1{448}=\frac{9319}{13440}<0.6934$.
+\ftag{S7f}
+\item[(ii)] $1<\log3<1.1$: $e<2.72<3$ by (iii), and $e^{1.1}>1+1.1+\frac{1.21}2+\frac{1.331}6+\frac{1.4641}{24}
++\frac{1.61051}{120}>3$.
+\item[(iii)] $e^5>100$: $e>1+1+\frac12+\frac16+\frac1{24}>2.7$ and $2.7^5>143$. Also $e<2.72$: the partial sum
+$\frac{65}{24}<2.7084$ and each partial sum of the tail, $\sum_{k=5}^{N}\frac1{k!}$, is at most $\frac1{120}\sum_{j=0}^{N-5}6^{-j}<\frac1{120}\cdot\frac65=\frac1{100}$ (Euclid IX.35), so
+$e<2.7184<2.72<\frac{11}4$.
+\end{enumerate}
+Consequences: the bracket in the bound for $C_p(\alpha)$ before \eqref{eq:H7.4} is $<\frac{16}9(0.70)+\frac13(1.1)+\frac5{12}(1-0.69^2)<1.8295<\frac{11}6$;
+$\gamma_1=\frac23\log2-\log3-1\le-1$, since $\log3>\log2$; $\gamma_2=\log3-\frac13\log2+\frac5{18}<1.1-0.23+0.278<2$; $c_6\ge\log2+\frac12\log3-\frac5{12}\log^22>0.69+0.5-\frac5{12}(0.49)>0$; $e^{-5}<0.01$; $2+\log4<3.4$.

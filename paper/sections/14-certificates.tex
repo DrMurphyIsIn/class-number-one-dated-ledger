@@ -1,0 +1,23 @@
+\section{The two certificates}\label{sec:certificates}
+
+\subsection{$\Qz$}\label{sec:cert-q0}
+\emph{(Q0-a)} At $\lam_1=14$, $c_2=7$: the inequalities (M) of Corollary~\ref{cor:tail}, by interval evaluation at one point, together with $\lam_1\ge4$, $\lam_1+c_2\ge7.2$ and $e^{\lam_1}\ge10^4$.
+\emph{(Q0-b)} On a subdivision of $[\lam_*,\lam_1]$: (C1), (C2) and (C3), with the formulas of \S\S\ref{sec:h4}, \ref{sec:h7} and
+\ref{sec:h8} exactly as written ($c_6$ replaced by $\cbar$), by interval arithmetic in $\lam$ with outward rounding and adaptive
+subdivision of $[\log10^4,\lam_1]$: an initial cell $[\log10^4,295/32]$, which is not bisected, then base cells of width $1/64$ from $295/32$ to $14$, each bisected while not certified, to depth at most $10$. $\lam_*$ is the least cell endpoint
+$\lam_*\ge\log10^4$ such that the three conditions are certified on every cell of $[\lam_*,\lam_1]$, and $\Qz:=\max(10^4,\lceil e^{\lam_*}\rceil)$, with $e^{\lam_*}$ enclosed
+so that $\log\Qz\ge\lam_*$. The certified result is $\lam_*=680611/65536=10.38529\ldots$ and $\Qz=32381=\lfloor\text{upper}(e^{\lam_*})\rfloor+1$,
+and $\lam_*$ lies in the base cell $[664/64,665/64]$; of the $76758$ cells of the run, the $306$ cells of $[\lam_*,\lam_1]$ are certified. On the lowest certified cell, $[680611/65536,\,170153/16384]$ (depth $10$), the certified lower ends of the
+three margins are $0.2545$ for (C1), $0.04534$ for (C2) and $0.0002952$ for (C3). The cell just below $\lam_*$ is not certified: its (C3)
+lower end is $-0.0002018$ (rounded down) with upper end at most $8.6\times10^{-3}$.
+(C3) is the binding condition. The computation of record is listed in Appendix~\ref{app:record}, (d).
+
+\emph{Kernel replay.} The certificate is not a generated table: the subdivision rule is re-run inside the Lean proof checker,
+with exact integer fixed-point intervals at scale $2^{128}$, $\exp$ by its Taylor series after reduction by $2^8$ and eight
+squarings, $-\log(1-x)$ by its series with remainder, and square roots enclosed by integer squares (\S\ref{sec:lean}).
+
+\subsection{The sieve}\label{sec:cert-sieve}
+For each $q\equiv3\pmod8$ with $11\le q<\Qz$ (4047 candidates) the certificate gives either a witness, an odd prime $l$ with
+$4l<q$ and some $c<l$ with $l\mid c^2+q$, or membership in $\{11,19,43,67,163\}$. The replay takes the sieve's list of witness primes and its list of survivors as recorded: each listed prime is shown to be an odd prime, and for each candidate the kernel decides that it is a listed survivor or that some listed prime $l$ with $4l<q$ divides $c^2+q$ for some $c<l$. The witnesses used are the odd primes
+up to $31$ (Appendix~\ref{app:record}, (d)).
+The certificate is checked by \texttt{decide} in the kernel, in eight chunks of consecutive values of $k$, where $q=8k+3$ and $1\le k\le4047$: $1\le k<512$, then six blocks of $512$ values, then $3584\le k\le4047$; their union is every candidate. Two negative controls are recorded with it: the chunk $1\le k<512$ with $163$ replaced by $167$ in the survivor list fails to build, and so does the chunk $3584\le k\le4047$ with $31$ removed from the list of primes. The kernel reports one error for the whole chunk in each case; the replay of the sieve locates the failures at $q=163$ and at $q=32323$, for which $31$ is the only listed rejecting prime.

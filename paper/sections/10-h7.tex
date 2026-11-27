@@ -1,0 +1,111 @@
+\section{H7: the lower bound by factorial row weights}\label{sec:h7}
+After \cite[pp.~2--3, Lemma~1]{vD}.
+
+\subsection{Divisibility by the inert primes $l<p$}\label{sec:divisibility}
+Fix an inert prime $l<p$ \cite[p.~2]{vD}. For each row $(r,s)$ put $h=h(r,s):=\min(\lfloor r/l\rfloor,S-1-s)$ and expand
+\[ x^{r-lh}(x^l-y)^hy^s=\sum_{k=0}^h\binom hk(-1)^kx^{r-lk}y^{s+k}. \]
+The term $k=0$ is $x^ry^s$; the terms $k\ge1$ have $x$-degree $r-lk<r$ and $y$-degree $s+k\le s+h\le S-1<S$, so each is a row index. Processing the rows in order of
+decreasing $r$ (any order among equal $r$), replace row $(r,s)$ by row $(r,s)+\sum_{k\ge1}\binom hk(-1)^k$ row $(r-lk,s+k)$; the added rows have
+strictly smaller $r$ and have not yet been modified. Each step adds integer multiples of other current rows to a row, so $\Delta$ is unchanged \ftag{S2b}; and since $\frac{d^j}{dx^j}$ is linear, the new entry at $((r,s),(i,j))$ is
+$\bigl[\frac{d^j}{dx^j}\,x^{r-lh}(x^l-y)^hy^s\bigr]$ at $(z_i,\conj{z_i})$.
+
+\emph{Claim: this entry lies in $l^h\cO$.} Put $u:=x^{r-lh}y^s$ and $v:=x^l-y$. At $(z_i,\conj{z_i})$,
+$v=z_i^l-\conj{z_i}\in l\cO$ by Proposition~\ref{prop:h2} at $l$, and every positive $x$-derivative of $v$ is $(l)_kx^{l-k}$ ($1\le k\le l$) or $0$, with coefficient divisible by $l$. By induction on the order $\mu$ of differentiation, $(v^h)^{(\mu)}$ is an $\cO$-linear combination of products
+$v^{h-t}\prod_{k\ge1}(v^{(k)})^{a_k}$ with $\sum a_k=t\le\min(\mu,h)$ (differentiating such a product reproduces the shape), each of which lies in $l^{h-t}l^t\cO=l^h\cO$ at the point.
+By the Leibniz rule \ftag{S6a}, $\frac{d^j}{dx^j}(uv^h)=\sum_\mu\binom j\mu u^{(j-\mu)}(v^h)^{(\mu)}$, each term in $l^h\cO$. Factoring $l^h$ out of each row \ftag{S2b} gives
+$\Delta=l^{E_l}\Delta'$ with $\Delta'\in\cO$ and
+\[ E_l:=\sum_{r<p,\ s<S}\min(\lfloor r/l\rfloor,\,S-1-s), \]
+so $D=\Delta\conj\Delta=l^{2E_l}\Nm(\Delta')$ and $l^{2E_l}\mid D$. Distinct inert primes give coprime powers, so their product divides $D$ (Euclid VII.30), and
+\begin{equation}\label{eq:H7.1}
+\log D\ge2\sum_{\text{inert }l<p}E_l\log l. \tag{H7.1}
+\end{equation}
+\emph{Closed form.} For fixed $r$, with $\rho:=\lfloor r/l\rfloor$, $\sum_{s<S}\min(\rho,S-1-s)=\sum_{t=0}^{S-1}\min(\rho,t)=\sum_{k\ge1}(S-k)_+[k\le\rho]$,
+and the number of $r<p$ with $\lfloor r/l\rfloor\ge k$ is $(p-kl)_+$; so $E_l=\sum_{k\ge1}(S-k)_+(p-kl)_+$ (van Dijk's
+formula). Put also
+\[ T_l:=\sum_{r<p}\lfloor r/l\rfloor=\sum_{k\ge1}(p-kl)_+,\qquad V_l:=\sum_{r<p}\ \sum_{j\ge1}\lfloor r/l^j\rfloor. \]
+The inner sum is the right side of (L1) at $n=r$; we do not use it as a valuation.
+
+\subsection{Row-weight lemma (van Dijk's Lemma~1, part one; re-derived)}\label{sec:rowweight}
+For $\alpha=p/S\ge4$ and $t>0$ let $w_\alpha(t):=\frac1{\max(\alpha,t)}-\frac{\min(\alpha,t)}{3\max(\alpha,t)^2}$. Then
+$0\le tw_\alpha(t)\le1$: for $t\ge\alpha$, $tw_\alpha(t)=1-\frac\alpha{3t}\in[\frac23,1]$; for $t\le\alpha$, $tw_\alpha(t)=\tau-\frac{\tau^2}3$ with $\tau=t/\alpha\in(0,1]$, which lies in $(0,\frac23]$. Also $w_\alpha$ is continuous at $\alpha$ (both expressions give $\frac2{3\alpha}$), with continuous derivative there ($-\frac1{3\alpha^2}$ from both sides).
+
+\begin{lemma}[row weights]\label{lem:1a}
+For every prime $l$, $E_l\ge(Slw_\alpha(l)-1)\,T_l$.
+\end{lemma}
+\begin{proof}
+Put $u:=p/l$, $H:=\sum_{k\ge1}(u-k)_+$ and $F:=\sum_{k\ge1}(S-k)_+(u-k)_+$, so $T_l=lH$, $E_l=lF$ and the claim is
+$F\ge(Slw_\alpha(l)-1)H$. If $u\le1$ both sides vanish. Otherwise let $\nu:=\lfloor u\rfloor$; then
+$H=\nu u-\nu(\nu+1)/2\le u^2/2$, since $u^2/2-H=((u-\nu)^2+\nu)/2$.
+\emph{Case $u\ge S$} ($l\le\alpha$). Here $(u-k)_+=u-k$ for $1\le k\le S-1$, so $F=\sum_{k=1}^{S-1}(S-k)(u-k)=\frac{S(S-1)}2\bigl(u-\frac{S+1}3\bigr)\ge0$, and, as $Sl/\alpha=S^2/u$ and $Sl^2/(3\alpha^2)=S^3/(3u^2)$, $Slw_\alpha(l)-1=\frac{S^2}u-\frac{S^3}{3u^2}-1$;
+with $H\le u^2/2$, $F/H\ge\frac{S(S-1)}u-\frac{S(S^2-1)}{3u^2}$ and $F/H-(Slw_\alpha(l)-1)\ge1-\frac Su+\frac S{3u^2}\ge0$.
+\emph{Case $u\le S$} ($l\ge\alpha$). Here $lw_\alpha(l)=1-\frac\alpha{3l}$ and $\frac{S\alpha}{3l}=\frac u3$, so $Slw_\alpha(l)=S-u/3$; $(u-k)_+>0$ only for $k<u\le S$, so $F=SH-\widetilde J$ with
+$\widetilde J:=\sum_{k\ge1}k(u-k)_+=u\frac{\nu(\nu+1)}2-\frac{\nu(\nu+1)(2\nu+1)}6$; the claim is $(u+3)H\ge3\widetilde J$, and we show the stronger
+\[ (u+2)H-3\widetilde J=\nu u^2+2\nu u-\frac{\nu(\nu+1)(4u+1-2\nu)}2=\nu(u-\nu)^2+\frac{\nu(\nu-1)}2\ge0. \]
+Van Dijk's proof is the same.
+\end{proof}
+
+\paragraph{Bounds from Legendre's formula \ftag{S3}.} (i) $T_l\le V_l$ (the term $j=1$). (ii) $(l-1)V_l\le lT_l$: $a:=\lfloor r/l^j\rfloor$ satisfies $al^{j-1}\le r/l$ and $al^{j-1}$ is an integer, so $\lfloor r/l^j\rfloor\le
+\lfloor r/l\rfloor/l^{j-1}$, so with $\beta$ the largest $j\ge0$ such that $l^\beta\le r$ ($\beta:=0$ if $r=0$),
+$\sum_j\lfloor r/l^j\rfloor\le\lfloor r/l\rfloor\frac{(1-l^{-\beta})\,l}{l-1}\le\lfloor r/l\rfloor\frac l{l-1}$ (Euclid IX.35).
+(iii) $V_l\le\sum_{r<p}\frac r{l-1}\le\frac{p^2}{2(l-1)}$. (iv) $T_l\le\frac{p^2}{2l}$ and $E_l\le ST_l$ (each min is at most $\lfloor r/l\rfloor$).
+(v) $\Lambda_p=\sum_{r<p}\log r!\le\sum_lV_l\log l$, by (L3) applied to each $r!$ (existence of factorisation only; the sum is over primes $l<p$, since $\lfloor r/l^j\rfloor=0$ for $l>r$).
+
+\paragraph{Consequence \cite[p.~3]{vD}.} For every prime $l<p$, by Lemma~\ref{lem:1a}, (ii) with $w_\alpha\ge0$, and (i),
+$E_l\ge Slw_\alpha(l)T_l-T_l\ge Sw_\alpha(l)(l-1)V_l-V_l=(S-1)V_l-SV_l\bigl(1-(l-1)w_\alpha(l)\bigr)$; here
+$1-(l-1)w_\alpha(l)\ge1-lw_\alpha(l)\ge0$, so by (iii)
+\begin{equation}\label{eq:H7.2}
+E_l\ge(S-1)V_l-\frac{Sp^2}2\Bigl(\frac1{l-1}-w_\alpha(l)\Bigr). \tag{H7.2}
+\end{equation}
+
+\subsection{Assembling the lower bound}\label{sec:assemble}
+Multiply \eqref{eq:H7.2} by $\log l$ and sum over all primes $l<p$; with (v) and $S-1\ge0$,
+\[ \sum_{l<p}E_l\log l\ge(S-1)\Lambda_p-\frac{Sp^2}2C_p(\alpha),\qquad
+C_p(\alpha):=\sum_{\text{primes }l<p}\log l\Bigl(\frac1{l-1}-w_\alpha(l)\Bigr)>0, \]
+since $\log l>0$ (so \eqref{eq:H7.2} may be multiplied by it) and $\frac1{l-1}-w_\alpha(l)\ge\frac1{l-1}-\frac1l>0$.
+The non-inert $l<p$ contribute at most $\sum ST_l\log l\le\frac{Sp^2}2\sum_{\text{non-inert }l<p}\frac{\log l}l\le\frac{Sp^2}2\Sigma(p)$, by (iv) and \eqref{eq:H3.2} at $Y=p$ (valid: $p>y\ge q/4$).
+Subtracting them and using \eqref{eq:H7.1},
+\begin{equation}\label{eq:H7.3}
+\log D\ge2(S-1)\Lambda_p-Sp^2\bigl(C_p(\alpha)+\Sigma(p)\bigr). \tag{H7.3}
+\end{equation}
+This replaces van Dijk's constant $5.2$ (his (3) at $Y=q^3$) by $\Sigma(p)$.
+
+\paragraph{Lower bound for $\Lambda_p$ \cite[p.~3]{vD}, re-derived.} By (L4), $\log r!\ge\varphi(r):=r\log r-r$ for $r\ge1$, and $\log0!=0$. $\varphi$ is increasing on $[1,\infty)$ ($\varphi'=\log t$),
+so $\varphi(r)\ge\int_{r-1}^r\varphi$ for $r\ge2$ and $\sum_{r=2}^{p-1}\varphi(r)\ge\int_1^{p-1}\varphi$ \ftag{S7c}, and $\varphi(1)=-1$; with the antiderivative
+$\frac{t^2\log t}2-\frac{3t^2}4$, $\Lambda_p\ge-1+\frac{(p-1)^2\log(p-1)}2-\frac{3(p-1)^2}4+\frac34$, and with $\log(p-1)=L+\log(1-\frac1p)\ge L-\frac1{p-1}$ ($\log(1-x)\ge-\frac x{1-x}$ for $0\le x<1$ is the case $n=0$ of the tail bound in Appendix~\ref{app:coarse} (i) \ftag{S7g}),
+\[ \Lambda_p\ge\frac{p^2}2\Bigl(L-\frac32\Bigr)-pL+\frac L2+p-\frac12\ge\frac{p^2}2\Bigl(L-\frac32\Bigr)-pL. \]
+(the dropped terms $\frac L2+p-\frac12$ are positive). Inserting into \eqref{eq:H7.3}, dividing by $Sp^2$ and using $(1-\frac1S)(L-\frac32)\ge L-\frac32-\frac LS$ and $\frac{2(S-1)}{Sp}\le\frac2p$,
+\begin{equation}\label{eq:Lo}
+\frac{\log D}{Sp^2}\ge L-\frac32-\frac LS-\frac{2L}p-C_p(\alpha)-\Sigma(p). \tag{Lo}
+\end{equation}
+The discrete error $L/S+2L/p$ is van Dijk's $0.01$. Since $L/S<40\log p/(p-40)$, and the right side is decreasing in $p$ for $p>40$ (its derivative has the sign of $(p-40)/p-\log p<0$), and $2L/p\le2\Ly/y$ for $p>y>e$ ($\log t/t$ is decreasing for $t>e$, as $(\log t/t)'=(1-\log t)/t^2<0$ there), for every
+$p>y>40$, $L/S+2L/p\le \epsilon_S(y):=\frac{40\Ly}{y-40}+\frac{2\Ly}y$.
+
+\subsection{The bound for $C_p(\alpha)$ (van Dijk's Lemma~1, second part; re-derived)}\label{sec:Cp}
+Let $\psi(t):=\log t\,\bigl(\frac1{t-1}-w_\alpha(t)\bigr)$ for $t\ge2$; $\psi\ge0$, since $\frac1{t-1}>\frac1t\ge w_\alpha(t)$. $\psi$ is convex on $[2,\infty)$:
+on $[2,\alpha]$ it is $g(t)-\frac{\log t}\alpha+\frac{t\log t}{3\alpha^2}$, a sum of convex functions ($g$ by \S\ref{sec:wheel}; $-\log$ is convex, as $(-\log t)''=1/t^2>0$; $(t\log t)''=1/t>0$); on $[\alpha,\infty)$
+it is $\frac{\log t}{t(t-1)}+\frac\alpha3\frac{\log t}{t^2}$, where $\frac{\log t}{t(t-1)}=g(t)\cdot\frac1t$ is a product of two
+positive, decreasing, convex functions ($g$ by \S\ref{sec:wheel}, and $1/t$, as $(1/t)'=-1/t^2<0$ and $(1/t)''=2/t^3>0$), hence convex ($(ab)''=a''b+2a'b'+ab''\ge0$), and $(\log t/t^2)''=(6\log t-5)/t^4\ge0$ for $t\ge e^{5/6}$, in particular for $t\ge\alpha\ge40$; $\psi$ is $C^1$ at
+$\alpha$ (as $w_\alpha$ is), with $\psi''\ge0$ on $[2,\alpha]$ and on $[\alpha,\infty)$. Lemma~\ref{lem:midpoint} and the wheel of \S\ref{sec:wheel}, applied to the primes $l<p$ ($\psi\ge0$, so the integrals may be extended to infinity), give
+$C_p(\alpha)\le\psi(2)+\psi(3)+\frac16\int_2^\infty\psi+\frac16\int_4^\infty\psi$, and, for $2\le b\le\alpha$,
+\[ \int_b^\infty\psi=\frac{\log^2\alpha-\log^2b-\log\alpha}2+\frac54+J(b)+\frac b\alpha(\log b-1)+\frac{b^2}{12\alpha^2}(1-2\log b), \]
+which is van Dijk's display. Its pieces \ftag{S7b}: $\int_b^\alpha g=\frac{\log^2\alpha-\log^2b}2+\int_b^\alpha\frac{\log t}{t(t-1)}dt$; $\int_b^\alpha-\frac{\log t}\alpha\,dt=-\log\alpha+1+\frac b\alpha(\log b-1)$; $\int_b^\alpha\frac{t\log t}{3\alpha^2}dt=\frac{\log\alpha}6-\frac1{12}+\frac{b^2}{12\alpha^2}(1-2\log b)$; $\int_b^\alpha\frac{\log t}{t(t-1)}dt+\int_\alpha^\infty\frac{\log t}{t(t-1)}dt=J(b)$; $\int_\alpha^\infty\frac\alpha3\frac{\log t}{t^2}dt=\frac{\log\alpha+1}3$. The $\log\alpha$ coefficients add to $-1+\frac16+\frac13=-\frac12$ and the constants to $1-\frac1{12}+\frac13=\frac54$. Also $\psi(2)=\log2-\frac{\log2}\alpha+\frac{2\log2}{3\alpha^2}$ and $\psi(3)=\frac{\log3}2-\frac{\log3}\alpha+\frac{\log3}{\alpha^2}$. In the bound below, the $1/\alpha$ coefficient is $-(\log2+\log3)$ from $\psi(2)+\psi(3)$ plus $\frac16[2(\log2-1)+4(\log4-1)]=\frac53\log2-1$ from the integrals, and the $1/\alpha^2$ coefficient is $\frac23\log2+\log3$ plus $\frac16[\frac13(1-2\log2)+\frac43(1-4\log2)]=\frac5{18}-\log2$. With $J(2)$, $J(4)$ bounded as in \S\ref{sec:wheel},
+\[ C_p(\alpha)\le\frac{\log^2\alpha-\log\alpha}6+\Bigl[\tfrac{16}9\log2+\tfrac13\log3+\tfrac5{12}(1-\log^22)\Bigr]+\frac{\gamma_1}\alpha+\frac{\gamma_2}{\alpha^2}, \]
+$\gamma_1=\frac23\log2-\log3-1\le-1$, $\gamma_2=\log3-\frac13\log2+\frac5{18}<2$, and the bracket is $<\frac{11}6$
+(Appendix~\ref{app:coarse}). As $-\frac1\alpha+\frac2{\alpha^2}\le0$ for $\alpha\ge2$, as in \cite[p.~4]{vD},
+\begin{equation}\label{eq:H7.4}
+C_p(\alpha)\le\frac{\log^2\alpha-\log\alpha+11}6\qquad(\alpha\ge4). \tag{H7.4}
+\end{equation}
+\emph{$\alpha_{\max}$.} $40\le\alpha<\frac{40}{1-40/p}$, decreasing in $p$ (its denominator $1-40/p$ is positive and increasing for $p>40$); so for $p>y>40$, $\alpha<\alpha_{\max}(y):=
+\frac{40}{1-40/y}$, and as \eqref{eq:H7.4} increases in $\alpha$ for $\log\alpha>\frac12$ (its $\alpha$-derivative is $(2\log\alpha-1)/(6\alpha)$),
+\[ C_p(\alpha)\le\Cbar(y):=\frac{\log^2\alpha_{\max}(y)-\log\alpha_{\max}(y)+11}6, \]
+where
+\[ \log\alpha_{\max}(y)=\log40-\log(1-40/y)\le\log40+\frac{40}{y-40}. \]
+$\Cbar(y)$ is decreasing in $y$ ($\alpha_{\max}(y)$ decreases in $y$, as above, $\log\alpha_{\max}(y)\ge\log40>\frac12$, and $u\mapsto(u^2-u+11)/6$ increases for $u>\frac12$), with limit $\frac{\log^240-\log40+11}6<3.4866$ (informational: $\log40=3.688879\ldots$, $\log^240=13.60783\ldots$, $(13.60783-3.688879+11)/6=20.918951/6=3.48649\ldots$; van Dijk: $3.5$).
+
+\subsection{The lower bound as used}\label{sec:Lo-prime}
+Assume $\Hyp(q)$. For every inert prime $p$ with $y<p\le n$ ($y\ge q/4$, $y>40$, $p>4\sqrt q$):
+\begin{equation}\label{eq:Lo'}
+\frac{\log D}{Sp^2}\ge L-\frac32-\Cbar(y)-\Sigma(p)-\epsilon_S(y). \tag{Lo$'$}
+\end{equation}
+
+\noindent Ledger: S2b, S6a, S8 (VII.30, VII.31), S3, S7a, S7b, S7c, S7e, S7g, S10a, S10b; S9a and S9c only through \S\ref{sec:h2} (at every inert $l<p$); \S\ref{sec:h3} (\eqref{eq:H3.2} at $Y=p$); \S\ref{sec:wheel} (convexity of $g$; the bounds for $J(2)$, $J(4)$).

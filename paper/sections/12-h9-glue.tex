@@ -1,0 +1,47 @@
+\section{H9: the finite range and the converse}\label{sec:h9}
+
+\subsection{The test at an odd prime}\label{sec:test}
+\begin{lemma}\label{lem:test}
+Let $q\equiv3\pmod 4$ and $l$ an odd prime. Then $l$ is non-inert iff $-q$ is a square modulo $l$ \textup($0$ included\textup).
+\end{lemma}
+\begin{proof}
+If $b^2\equiv-q\pmod{4l}$ then $b^2\equiv-q\pmod l$. Conversely, if $c^2\equiv-q\pmod l$, replace $c$ by $c+l$ if $c$ is
+even; then $c$ is odd, $c^2\equiv1\equiv-q\pmod4$ and $c^2\equiv-q\pmod l$, so $c^2\equiv-q\pmod{4l}$ \textup($4$ and $l$ are coprime\textup).
+\end{proof}
+So for an odd prime $l$ with $4l<q$, $\Hyp(q)$(c) says that $-q\bmod l$ is neither $0$ nor a nonzero square. A $q$ with a
+prime factor $l<q/4$ fails the test at $l$; in particular every composite $q>16$ in the range fails at its least prime factor (Euclid VII.31), which is at most $\sqrt q<q/4$.
+
+\subsection{The sieve}\label{sec:sieve}
+The candidates are the integers $q$ with $11\le q<\Qz$ and $q\equiv3\pmod8$ (Lemma~\ref{lem:h1-step3}; the fundamental $q\le8$
+are $3,4,7,8$). For each candidate and each odd prime $l$ with $4l<q$, in increasing order, reject $q$ with witness $l$ if
+$-q\bmod l$ is $0$ or a nonzero square. A candidate that survives every applicable $l$ is a survivor. The certificate of
+\S\ref{sec:cert-sieve} shows that the survivors are exactly $11,19,43,67,163$.
+
+\emph{By hand below $68$.} $q=11$: no odd $l$ with $4l<11$. $q=19$: $-19\equiv2\pmod 3$, a non-square. $q=27$: $3\mid27$; rejected.
+$q=35$: $-35\equiv1\pmod3$, a square; rejected. $q=43$: $-43\equiv2\pmod3$, $\equiv2\pmod5$, $\equiv6\pmod7$, all non-squares. $q=51$: $3\mid51$; rejected.
+$q=59$: $-59\equiv1\pmod 3$, a square; rejected. $q=67$: $-67\equiv2,3,3,10,11\pmod{3,5,7,11,13}$, all non-squares.
+
+\emph{Residue classes for $q>52$.} The tests at $3,5,7,11,13$ all apply, and from the tables of nonzero squares the surviving
+classes are $q\equiv3\pmod8$, $q\equiv1\pmod3$, $q\in\{2,3\}\pmod5$, $q\in\{1,2,4\}\pmod7$, $q\in\{1,3,4,5,9\}\pmod{11}$
+and $q\in\{2,5,6,7,8,11\}\pmod{13}$: by the Chinese remainder theorem, $180$ classes modulo $120120$ (informational: no step uses this count; the certificate tests every candidate directly). (Van Dijk's classes
+$43,67\bmod120$ \cite{vD} are the part modulo $8\cdot3\cdot5$.) The primes beyond $13$ that the certificate uses are listed with it.
+
+\subsection{The converse: one class for each of the nine}\label{sec:converse}
+Every positive definite form is properly equivalent to a reduced one, $|b|\le a\le c$ \ftag{S1b} (the ordering $a\le c$ by the substitution $(x,y)\mapsto(-y,x)$, of determinant $+1$, which carries $(a,b,c)$ to $(c,-b,a)$ \ftag{S1a}), and we use the normalisation $b\ge0$ when $|b|=a$ or $a=c$. For a reduced form,
+$-q=b^2-4ac\le-3a^2$, so $a\le\sqrt{q/3}$, and $b\equiv q\pmod2$. Listing the reduced forms with $4ac=b^2+q$:
+$q=3,4,7,8,11$: only $a=1$. $q=19$ ($a\le2.5$): $(1,1,5)$; $a=2,b=1$: $20/8\notin\mathbb Z$. $q=43$ ($a\le3.8$): $(1,1,11)$;
+$a=2$: $44/8$; $a=3$: $44/12$, $52/12$. $q=67$ ($a\le4.7$): $(1,1,17)$; $a=2$: $68/8$; $a=3$: $68/12$, $76/12$; $a=4$:
+$68/16$, $76/16$. $q=163$ ($a\le7.4$): $(1,1,41)$; $a=2$: $164/8$; $a=3$: $164/12$, $172/12$; $a=4$: $164/16$, $172/16$; $a=5$: $164/20$, $172/20$, $188/20$; $a=6$: $164/24$, $172/24$,
+$188/24$; $a=7$: $164/28$, $172/28$, $188/28$, $212/28$; none is an integer. In every case only the principal form remains; under the weak normalisation $(1,-1,c)$ also appears, and
+$(x,y)\mapsto(x+y,y)$ carries $x^2-xy+cy^2$ to $x^2+xy+cy^2$, a proper equivalence. (The Lean development checks these
+lists by \texttt{decide}.)
+
+\noindent Ledger: S1b (the reduction and the normalisation), S1a, \S\ref{sec:h1}, S8 (Euclid VII.31, the least prime factor).
+
+\section{Glue}\label{sec:glue}
+Let $-q$ be fundamental with one proper class. If $q\le8$ then $q\in\{3,4,7,8\}$. If $q>8$, Proposition~\ref{prop:h1} gives
+$\Hyp(q)$. Split once at $\Qz$: if $q\ge\Qz$, $\Hyp(q)$ contradicts the core theorem (\S\ref{sec:Q0}); if $q<\Qz$, then
+$q\equiv3\pmod8$, $q\ge11$, and every prime $l$ with $4l<q$ is inert, so by Lemma~\ref{lem:test} $q$ passes every test of
+\S\ref{sec:sieve} and is one of $11,19,43,67,163$. Conversely each of the nine has one proper class (\S\ref{sec:converse}),
+and $-q$ is fundamental for each ($3,7,11,19,43,67,163$ are primes $\equiv3\pmod4$; $4/4=1$ and $8/4=2$ are squarefree and $\equiv1,2\pmod4$). The cases $4\mid q$ and $q\equiv7\pmod 8$ are closed by Lemma~\ref{lem:h1-step3} for every
+$q>8$, on both sides of the split, not by sieve cases. This proves Theorem~\ref{thm:main}.

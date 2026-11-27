@@ -1,0 +1,13 @@
+.lake/
+.DS_Store
+
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+
+# written by the workflow
+formalization/AxiomCheck.lean
+formalization/axioms.out
+formalization/build.log

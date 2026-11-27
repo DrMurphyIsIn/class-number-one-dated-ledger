@@ -1,0 +1,36 @@
+\section{H6: the upper bound}\label{sec:h6}
+
+\subsection{The points and the bound $B$}\label{sec:points}
+Let $m_0:=\sqrt{p/(2\sqrt q)}$, $m:=\lceil m_0\rceil$ and $B:=m\sqrt{q/2}$ \cite[(4)]{vD}. Let
+\[ Z:=\{a+b\omega\in\cO:\ |b|\le m,\ |2a+b|\le m\sqrt q\}. \]
+\emph{Count.} For each of the $2m+1$ values of $b$ the admissible $a$ fill an interval of length $m\sqrt q$, and a
+closed interval $[t,t+X]$ contains at least $\lfloor X\rfloor$ integers ($\lceil t\rceil,\dots,\lceil t\rceil+\lfloor X\rfloor-1$, the last $<t+\lfloor X\rfloor\le t+X$); so
+$|Z|\ge(2m+1)(m\sqrt q-1)\ge2\sqrt q\,m^2\ge2\sqrt q\,m_0^2=p$, using $m\sqrt q\ge2m+1$ (true for $q\ge11$).
+\emph{Size.} For $z\in Z$, $|z|^2=\Nm(z)=\frac{(2a+b)^2+qb^2}4\le\frac{m^2q}2=B^2$.
+\emph{Distinctness modulo $p$.} For $z\neq z'$ in $Z$ the difference has $|b|\le2m$ and $|2a+b|\le2m\sqrt q$, so $\Nm(z-z')\le2m^2q=4B^2$; if $z\equiv z'\pmod{p\cO}$ then
+$z-z'=pw$ with $w\neq0$ and $\Nm(z-z')=p^2\Nm(w)\ge p^2$. Since $p>4\sqrt q$, $m_0\ge1$, so $m\le2m_0$ and
+$2m^2q\le8m_0^2q=4p\sqrt q<p^2$; so the elements of $Z$ are pairwise distinct modulo $p\cO$. Choose $z_1,\dots,z_p\in Z$ (there are at least $p$).
+\emph{$\log B$.} $\log B=\log m+\frac\lam2-\frac{\log2}2$ and, as $m<m_0+1$, $\log m\le\log(m_0+1)=\log m_0+\log(1+1/m_0)\le\log m_0+1/m_0$ (by $\log(1+x)\le x$), with
+$\log m_0=\frac L2-\frac{\log2}2-\frac\lam4$, so
+\begin{equation}\label{eq:H6.1}
+\log B\le\frac L2+\frac\lam4-\log2+\delta_B(p),\qquad\delta_B(p):=\frac1{m_0}=\sqrt2\,q^{1/4}e^{-L/2}. \tag{H6.1}
+\end{equation}
+Van Dijk's $0.001$ is $\delta_B$ on his range; here it is kept as a function of $p$, decreasing in $p$ and convex in
+$L$ ($\frac d{dL}e^{-L/2}=-\frac12e^{-L/2}<0$ and $\frac{d^2}{dL^2}e^{-L/2}=\frac14e^{-L/2}>0$, and $L=\log p$ increases with $p$). Also $B\ge\sqrt{q/2}>1$.
+
+\subsection{The Leibniz bound}\label{sec:leibniz}
+Each entry satisfies $|\mathcal A_{(r,s),(i,j)}|=(r)_j|z_i|^{r-j}|z_i|^s\le p^jB^{r+s-j}$ (each of the $j$ factors of $(r)_j$ is $<p$, and $|z_i|\le B$; the entry is $0$ if $j>r$). A term of the Leibniz expansion of $\Delta$ takes one entry
+from each row in distinct columns; over a permutation $\sum j=pS(S-1)/2$ and $\sum(r+s)=Sp(p-1)/2+pS(S-1)/2$, so the
+derivative orders cancel the $s$-degrees exactly (van Dijk's remark) and each term is at most
+$p^{pS(S-1)/2}B^{pS(p-1)/2}$. The triangle inequality for complex numbers, $|\xi+\eta|\le|\xi|+|\eta|$, sums these bounds over
+the $(pS)!$ terms; since $|u+v\sqrt{-1}|=\sqrt{u^2+v^2}$ for real $u,v$, it is the triangle inequality for plane points (Euclid I.20, with
+I.47 in coordinates; when $0$, $\xi$ and $\xi+\eta$ are collinear, it compares lengths on a line) \ftag{S5b, S5}. Hence
+\[ \log D=2\log|\Delta|\le2\log((pS)!)+pS(S-1)\log p+pS(p-1)\log B. \]
+Divide by $Sp^2$: $\frac{p-1}p\log B\le\log B$; $\frac{S-1}p\log p\le\frac L{40}$; and
+$\log((pS)!)\le pS\log(pS)\le pS(2L-\log40)<2pSL$, so $2\log((pS)!)/(Sp^2)\le4L/p$. With \eqref{eq:H6.1},
+\begin{equation}\label{eq:U}
+\frac{\log D}{Sp^2}\le\frac L2+\frac\lam4-\log2+\delta_B(p)+\frac L{40}+\frac{4L}p. \tag{U}
+\end{equation}
+Van Dijk's $10^{-6}$ is $4L/p=4Le^{-L}$ on his range; here it is kept, decreasing in $p$ and convex in $L$ for $L\ge2$ ($(Le^{-L})'=(1-L)e^{-L}<0$ for $L>1$, and $(Le^{-L})''=(L-2)e^{-L}\ge0$ for $L\ge2$).
+
+\noindent Ledger: S2a, S5, S5b, S7g ($\log(1+x)\le x$), S10a.

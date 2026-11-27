@@ -1,0 +1,73 @@
+\section{H1: one class forces inertness}\label{sec:h1}
+
+Lemma~\ref{lem:h1-step2} is van Dijk's (1) \cite[p.~1]{vD}, with the same argument. In the thread, Silberman observed that if $\mathbb Q(\sqrt{-d})$ has class number one, then every rational prime below $d/4$ is inert in it (698449) \cite{Thread}.
+
+\paragraph{The principal form and its values.} Let $-q$ be fundamental and suppose there is only one proper class.
+The principal form is $f=x^2+xy+\frac{q+1}4y^2$ if $q\equiv3\pmod4$ and $f=x^2+\frac q4y^2$ if $4\mid q$; both have
+discriminant $-q$ ($1-(q+1)=-q$, resp.\ $-4\cdot\frac q4=-q$). For $q\equiv3\pmod4$, $4f(u,v)=(2u+v)^2+qv^2$, so $f(u,v)\ge\frac{q+1}4$ when $v$ is odd and
+$f(u,v)\ge q$ when $v$ is even and nonzero. For $4\mid q$, $f(u,v)=u^2+\frac q4v^2\ge\frac q4$ when $v\ne0$. In both
+cases a value of $f$ at $v\neq0$ is at least $q/4$, and at least $(q+1)/4$ when $q\equiv 3\pmod 4$.
+
+\begin{lemma}[the form attached to a non-inert prime]\label{lem:h1-step1}
+Let $-q$ be fundamental and $l$ a prime with $b^2\equiv -q\pmod{4l}$ for some integer $b$, and $c:=(b^2+q)/(4l)$, an integer. Then $(l,b,c)$ is a
+primitive positive definite form of discriminant $-q$.
+\end{lemma}
+\begin{proof}
+The discriminant is $b^2-4lc=-q$ and $l>0$. If a prime $d$ divides $l,b,c$ then $d=l$, and $q=4lc-b^2$ with
+$l\mid b$, $l\mid c$ gives $l^2\mid q$. For odd $l$ this contradicts the squarefreeness of $q$, or of $q/4$ when $4\mid q$. For $l=2$ it gives $4\mid q$,
+$b=2b'$ and $q/4=2c-b'^2$ with $2\mid c$, so $q/4\equiv -b'^2\equiv 0$ or $3\pmod 4$, contradicting
+$q/4\equiv 1,2\pmod 4$.
+\end{proof}
+
+\begin{lemma}[one class: a non-inert prime is a value of $f$]\label{lem:h1-step2}
+Under one class, every non-inert prime $l$ equals $f(u,v)$ for some integers $u,v$ with $v\neq 0$; hence $l\ge q/4$,
+and $l\ge(q+1)/4$ when $q\equiv3\pmod4$. In contrapositive form, every prime $l<q/4$ is inert.
+\end{lemma}
+\begin{proof}
+Let $b$ and $c$ be as in Lemma~\ref{lem:h1-step1}, so that $(l,b,c)$ is a primitive positive definite form of discriminant $-q$. By hypothesis $(l,b,c)$ is properly equivalent to $f$: $f$ is obtained from $(l,b,c)$ by an integer substitution of
+determinant $+1$, which is invertible over the integers, so the two forms take the same values \ftag{S1a}.
+$(l,b,c)$ takes the value $l$ at $(1,0)$, so $l=f(u,v)$, and $v\neq0$ because $f(u,0)=u^2$ is not prime. The bound
+is the one above.
+\end{proof}
+
+\begin{lemma}[$q>8$ forces $q\equiv 3\pmod 8$]\label{lem:h1-step3}
+Under one class and $q>8$: $4\nmid q$, $q\equiv 3\pmod 4$, $2$ is inert, and $q\equiv3\pmod 8$. Moreover, for
+$q\equiv 3\pmod 4$ the prime $2$ is inert exactly when $q\equiv3\pmod 8$; this part does not use one class.
+\end{lemma}
+\begin{proof}
+If $4\mid q$ then $2$ is non-inert: for $q/4\equiv1\pmod4$, $b=2$ gives $b^2+q\equiv 8\pmod{16}$; for
+$q/4\equiv2\pmod4$, $b=0$ gives $8\mid q$. Then $2\ge q/4$ by Lemma~\ref{lem:h1-step2}, i.e.\ $q\le8$, a
+contradiction. So $4\nmid q$, and fundamental forces $q\equiv3\pmod4$; now $2<q/4$ is inert. For $q\equiv3\pmod 4$,
+$-q$ is odd, a solution of $b^2\equiv -q\pmod 8$ is odd, and an odd square is $1\bmod 8$; so $2$ is non-inert iff
+$q\equiv7\pmod8$ ($b=1$). Hence $q\equiv3\pmod8$.
+\end{proof}
+
+\begin{lemma}[$q$ is prime]\label{lem:h1-step4}
+Under one class and $q>8$, $q$ is prime.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:h1-step3}, $q\equiv3\pmod4$, so $q$ is odd and, being fundamental, squarefree. Let $l$ be a prime factor of $q$; $l$ is odd and $l^2\nmid q$. With $b=l$, $b^2+q=l(l+q/l)$, and $l+q/l\equiv0\pmod 4$
+because $l\cdot(q/l)=q\equiv3\pmod4$ makes one factor $1$ and the other $3\bmod 4$. So $l$ is non-inert, with the
+primitive form $(l,l,(l+q/l)/4)$ (a common prime divisor would be $l$, and $l\mid (l+q/l)/4$ would give $l^2\mid q$).
+By Lemma~\ref{lem:h1-step2}, $l\ge (q+1)/4>q/4$. A composite $q$ has a prime factor at most $\sqrt q<q/4$ when $q>16$
+(Euclid VII.31 \cite{Euclid}, the least prime factor \ftag{S8}); for $8<q\le16$ with $q\equiv3\pmod8$ only $q=11$ occurs, and it is prime.
+\end{proof}
+
+\begin{proposition}[H1]\label{prop:h1}
+If $-q$ is fundamental, $q>8$ and there is one proper class, then $\Hyp(q)$ holds. The fundamental $q\le 8$ are
+$3,4,7,8$, all among the nine.
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{lem:h1-step2}--\ref{lem:h1-step4}: (a) is Lemma~\ref{lem:h1-step4}, (b) is Lemma~\ref{lem:h1-step3},
+(c) is Lemma~\ref{lem:h1-step2}, and (d) is Lemma~\ref{lem:h1-step2} with $f=x^2+xy+\frac{q+1}4y^2$, as $q\equiv3\pmod4$ by Lemma~\ref{lem:h1-step3}.
+\end{proof}
+
+\begin{remark}[Lagrange's equivalence]\label{rem:lagrange}
+Lagrange's equivalence \cite{Lagrange1773} admits substitutions of determinant $-1$ as well; Lemma~\ref{lem:h1-step2} uses only that
+equivalent forms represent the same numbers \ftag{S1a}. For the statement ``one class'' the two notions agree \ftag{S1c}:
+$f$ has the improper automorph $(x,y)\mapsto(x,-y)$ when $4\mid q$ and $(x,y)\mapsto(x+y,-y)$ when $q\equiv3\pmod 4$
+(indeed $(x+y)^2+(x+y)(-y)+\frac{q+1}4y^2=x^2+xy+\frac{q+1}4y^2$), so an improper equivalence to $f$ composed with
+it is proper. Class numbers differ in general; only the one-class case is used.
+\end{remark}
+
+\noindent Ledger: S1a; S1c (Remark~\ref{rem:lagrange}); S8 (Euclid VII.31). The definition of a fundamental discriminant is that of \S\ref{sec:statement}.

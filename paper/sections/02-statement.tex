@@ -1,0 +1,54 @@
+\section{Statement, notation and the architecture of the proof}\label{sec:statement}
+
+\begin{theorem}[main theorem]\label{thm:main}
+Let $-q$ be a negative fundamental discriminant. The primitive positive definite binary quadratic forms
+$ax^2+bxy+cy^2$ \textup($a>0$, $\gcd(a,b,c)=1$, $b^2-4ac=-q$\textup) form a single proper equivalence class
+\textup(equivalence under integer substitutions of determinant $+1$\textup) if and only if
+\[ q\in\{3,4,7,8,11,19,43,67,163\}. \]
+\end{theorem}
+Here $-q$ is \emph{fundamental} if either $q\equiv 3\pmod 4$ and $q$ is squarefree, or $4\mid q$, $q/4$ is
+squarefree and $q/4\equiv 1$ or $2\pmod 4$. The word is needed: $-12,-16,-27,-28$ each have a single proper class
+of primitive forms, with reduced forms $(1,0,3),(1,0,4),(1,1,7),(1,0,7)$, and none is among the nine; the
+primitivity step of \S\ref{sec:h1} uses it. Proper and Lagrange (determinant $\pm1$) equivalence give the same
+one-class statement (Remark~\ref{rem:lagrange}); the Lean development proves both forms (\S\ref{sec:lean}).
+
+\paragraph{Notation.} The discriminant is $-q$ and $\lam:=\log q$. For $q\equiv 3\pmod 4$ put
+$\omega:=(1+\sqrt{-q})/2$, $\cO:=\mathbb Z+\mathbb Z\omega$, $\conj z$ the conjugate and $\Nm(z):=z\conj z$; $f$ is
+the principal form. For a prime $l$, \emph{inert} means that $b^2\equiv -q\pmod{4l}$ has no solution and
+\emph{non-inert} that it has one; the ramified prime $q$ is non-inert. The parameters $y,n$ are those of
+\S\ref{sec:h4} (the letters $x,y$ also denote the variables of the polynomials $x^ry^s$ in \S\S\ref{sec:h5} and \ref{sec:h7}, and of a form in \S\S\ref{sec:h1} and \ref{sec:converse}), $\Ly:=\log y$, $\Ln:=\log n$; $p$ is the inert prime found there (in \S\ref{sec:legendre} and in sums over primes, $p$ is a generic prime), $L:=\log p$,
+$S:=\lfloor p/40\rfloor$ and $\alpha:=p/S$. $\Lambda_p:=\sum_{0\le r<p}\log r!$ (van Dijk writes $L$ for this).
+$(x)_j:=x(x-1)\cdots(x-j+1)$, $(x)_0:=1$, and $x_+:=\max(x,0)$. For a prime $p$ and $m\ge1$,
+$e_p(m):=\max\{j\ge0: p^j\mid m\}$ is the exponent of $p$ in $m$; we write $t_p(m)$ for the exponent of $p$ in a
+chosen factorisation of $m$ into primes, which satisfies $t_p(m)\le e_p(m)$ (\S\ref{sec:legendre}). We do not call
+$t_p$ a valuation or a multiplicity: their equality is a uniqueness statement that this paper does not use. All
+logarithms are natural.
+
+\paragraph{The hypothesis used by the analytic core.}
+\begin{definition}\label{def:hyp}
+$\Hyp(q)$ is the conjunction of: (a) $q$ is prime; (b) $q\equiv3\pmod 8$; (c) every prime $l$ with $4l<q$ is
+inert; (d) every non-inert prime $l$ is a value $f(u,v)=u^2+uv+\frac{q+1}4v^2$ with integers $u,v$, and then
+$v\neq0$ \textup($f(u,0)=u^2$ is never prime\textup).
+\end{definition}
+
+\begin{theorem}[architecture]\label{thm:arch}
+\begin{enumerate}
+\item[\textup{(Core)}] $\Hyp(q)$ implies $q<\Qz$, where $\Qz=32381$ \textup(\S\S\ref{sec:h2}--\ref{sec:h8}, with
+the certificate of \S\ref{sec:cert-q0}\textup).
+\item[\textup{(Finite part)}] If $-q$ is a negative fundamental discriminant with $q<\Qz$ and one proper class of
+primitive positive definite forms, then $q$ is one of the nine \textup(\S\ref{sec:h9}, with the certificate of
+\S\ref{sec:cert-sieve}\textup).
+\item[\textup{(Converse)}] For each of the nine, the primitive positive definite forms of discriminant $-q$ form one proper class \textup(\S\ref{sec:converse}\textup).
+\item[\textup{(Glue)}] For fundamental $-q$ with $q>8$ and one proper class, \S\ref{sec:h1} gives $\Hyp(q)$ on both sides
+of $\Qz$, so the core \textup($q\ge\Qz$\textup) and the finite part \textup($q<\Qz$\textup) cover the same $q$,
+split once at $\Qz$ \textup(\S\ref{sec:glue}\textup).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Two machine-checked inputs.} The number $\Qz$ and the sieve are the only places where a
+machine computation enters. Both are certificates, replayed in the Lean kernel
+(\S\S\ref{sec:certificates} and~\ref{sec:lean}); their outputs are reported in \S\ref{sec:certificates}. Every other
+step is proved in the text or rests on a row of the ledger (\S\ref{sec:rows}). Apart from those outputs, every
+numerical value that a proof uses is hand arithmetic or a named symbol whose definition is exact; values marked
+informational are not used by any proof. The coarse numerical bounds that the proof uses are proved in
+Appendix~\ref{app:coarse}.

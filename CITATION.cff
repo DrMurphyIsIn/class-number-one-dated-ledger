@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Class number one for positive definite binary quadratic forms by a derivative determinant, with a dated ledger of its ingredients: paper and Lean formalization"
+authors:
+  - family-names: Murphy
+    given-names: Peter W.
+repository-code: "https://github.com/DrMurphyIsIn/class-number-one-dated-ledger"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+version: v1.0.0
+keywords:
+  - class number one
+  - binary quadratic forms
+  - derivative determinant
+  - Frobenius
+  - Legendre's formula
+  - history of mathematics
+  - Lean 4
+  - formal verification
+  - Comparator
+abstract: >-
+  A proof that the primitive positive definite binary quadratic forms of a negative fundamental discriminant -q form a single
+  proper equivalence class if and only if q is one of 3, 4, 7, 8, 11, 19, 43, 67, 163, with a ledger that gives each
+  ingredient of the proof a date only from a collected page image, and a Lean 4 formalization with Mathlib. The base argument
+  is R. van Dijk's; one step of it is changed. The Lean proof of the theorem was accepted by two kernels (Lean's and nanoda)
+  through Comparator in local, unsandboxed runs, and depends on Lean's three standard axioms only. The Lean artefact certifies
+  the mathematics, not any date. The work has not been refereed.
+references:
+  - type: generic
+    title: "The Boundaries of Class: imaginary quadratic class numbers from class number one to 3500, kernel-checked where possible"
+    authors:
+      - family-names: Murphy
+        given-names: Peter W.
+    year: 2026
+    doi: "10.5281/zenodo.23550257"
+    notes: "A separate repository; its second entry is the earlier paper cited here, and 18 Lean files of this repository come from it (NOTICE.md)."

@@ -1,0 +1,32 @@
+\section{The constants, and where they differ from van Dijk's}\label{sec:constants}
+
+Every constant that differs from van Dijk's is listed with its reason; the sieve's residue classes, which also differ from his, are compared with his in \S\ref{sec:sieve}. The common reason is the range: here $p$ lies in
+$(y,n]$ with $y=e^{c_2}q$, not in $(q^3/(5\log q),q^3]$, so his fixed numerical constants become functions of $p$, $q$ or
+$y$. The three exceptions are noted.
+
+\begin{center}\small
+\begin{longtable}{p{0.33\textwidth}p{0.30\textwidth}p{0.27\textwidth}}
+\toprule
+Here & van Dijk & Reason \\ \midrule
+$\delta_B(p)=\sqrt2q^{1/4}e^{-L/2}$ \eqref{eq:H6.1} & $0.001$ & range; decreasing in $p$, convex in $L$ (reasons in \S\ref{sec:points}) \\
+$4L/p=4Le^{-L}$ \eqref{eq:U} & $10^{-6}$ & range; decreasing in $p$, convex in $L\ge2$ (reasons in \S\ref{sec:leibniz}) \\
+$\alpha_{\max}(y)=40/(1-40/y)$, $\Cbar(y)$ (\S\ref{sec:Cp}) & $40.001$, $3.5$ & range; value at $p=y$ of a majorant decreasing in $p$ \\
+$\epsilon_S(y)=40\Ly/(y-40)+2\Ly/y$ (\S\ref{sec:assemble}) & $0.01$ & range; value at $p=y$ \\
+$\Sigma(p)$ \eqref{eq:H3.2} at $Y=p$ & $5.2$ & range; the one replacement not decreasing in $p$: its main term
+$\frac5{6\sqrt q}L^2$ increases and is convex in $L$, and enters $G$ with a minus sign, keeping $G$ concave (\S\ref{sec:h8}); its other terms are $\frac2{\sqrt q}Le^{-L/2}$, decreasing for $L\ge2$ and convex for $L\ge4$, and $8(\log(q/4)+1)/q$, constant in $L$ (reasons in \S\ref{sec:G} and \S\ref{sec:margins}) \\
+$\frac32+\Cbar(y)+\Sigma(p)+\epsilon_S(y)$ & $10.21$ & range; his $10.21=1.5+3.5+5.2+0.01$, with $3.5$, $5.2$, $0.01$ replaced as above \\
+the inequality $G(L)\le0$ & $9.52$ & range; the comparison of \S\ref{sec:h8} \\
+$p>4\sqrt q$, $p\ge40$ & $p>10^{11}$ & range \\
+$8(\log(q/4)+1)/q$ & $(8\log q+8)/q$ & exception: sharpening from $N=0$ below $q/4$ \\
+$\Qz=32381$ (\S\ref{sec:cert-q0}) & $17000$ & exception: his $17000$ comes from his $q^3$-range comparison, which H4 and H8 replace \\
+H4 (\S\ref{sec:h4}) & central-binomial step & exception: his central-binomial step is replaced by H4 entirely \\
+\bottomrule
+\end{longtable}
+\end{center}
+Each replacement holds for every inert $p\in(y,n]$ under $\Hyp(q)$, $y\ge q/4$, $y>40$ and $p>4\sqrt q$; none uses $p\le n$
+or $p\le q^3$. No constant was changed silently.
+
+\paragraph{Constants of H4.} None has a counterpart in van Dijk except the midpoint device and the wheel. The wheel modulus $6$ and density $\kappa=\frac16$; $c_6$ and $\cbar$, with $g(2)=\log2$, $g(3)=\frac12\log3$, the bounds for $J(2)$ and $J(4)$, and the $+3$ of the midpoint device; the $1$ in $K$ (from
+$n^n/n!\le e^n$); the factor $y/(y-1)$; $A$, $K$, $L_\pm$; the integer $n$, least with $\log n\ge L_-+1$, and $L_{\max}=L_-+1.01$ (for $L_-\ge4$); the check $n>y$, from $K\ge1+\Ly^2(\frac16-A)>\Ly$ for $q\ge10^4$, $\Ly\ge6$; the check $\Ln<L_+$, from $(1-4AK)/A>1.01$, which follows from the $0.02$ of (C2) and $1/A\ge51$ ($q\ge1815$, $y\ge1000$).
+
+\paragraph{Parameters of H8.} $c_2=7$ and $\lam_1=14$.

@@ -1,0 +1,20 @@
+\begin{abstract}
+We prove that the primitive positive definite binary quadratic forms of a negative fundamental
+discriminant $-q$ form a single proper equivalence class if and only if
+$q\in\{3,4,7,8,11,19,43,67,163\}$. The base argument is van Dijk's \cite{vD}: Lagrange's equivalence of forms (equivalent forms represent the same numbers) turns
+one class into the inertness of every small prime, and a determinant of derivatives of monomials (H5, \S\ref{sec:h5}),
+evaluated at many points of the quadratic order and read modulo an inert prime, is bounded above by its
+Leibniz expansion and below by the inert primes that divide it. We change one step of his argument; the other differences are listed in \S\ref{sec:intro} and \S\ref{sec:constants}.
+His central-binomial bound, which locates an inert prime, is replaced by a factorial count over a
+mod-$6$ wheel (H4, \S\ref{sec:h4}); the comparison of the two bounds is then made uniform in $q$
+(\S\ref{sec:h8}). Under one class, the prime $2$ excludes $4\mid q$ and $q\equiv7\pmod8$ for every $q>8$ (\S\ref{sec:h1}); every remaining case $8<q<\Qz$, with $\Qz=32381$, is closed by a sieve, and the nine
+are confirmed by Lagrange reduction.
+
+A ledger (\S\ref{sec:ledger}) gives an ingredient a date only from a collected page image. Its dates are:
+N\_lenient = 1776 under Readings A of H4 and H5; N\_cited = 1864 (the earliest printed proof found of the vanishing-determinant converse covering vanishing minors; earlier, but not below 1808, if one printed before 1864 is found in a source not read as page images) and N\_strict = 1874 (1864 if Chebyshev 1852 is collected and accepted); all three are conditional on S0, and under Reading B of H5 there is no date.
+The construction is 2026 work, and this paper claims no novelty for it (\S\ref{sec:intro}); the dates concern its ingredients only.
+
+The proof is formalized in Lean~4 with Mathlib: kernel-checked proof; no listed Chebyshev-type constant in
+its closure. The Lean artefact certifies the mathematics and the 3c absence list, not any date. Its closure contains Mathlib's construction of $\mathbb R$ and Lebesgue integration (H3's lattice-count integral). The dates
+rest on the \S\ref{sec:ledger} ledger alone.
+\end{abstract}
