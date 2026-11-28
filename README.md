@@ -168,4 +168,5 @@ the mathematical route are in the paper.
 The Lean code is released under the Apache License, Version 2.0 (file `LICENSE`); the paper and the other
 documents are released under CC-BY-4.0. See `LICENSING.md`.
 
-To cite this work, cite the paper: Peter W. Murphy, "Class number one for positive definite binary quadratic forms by a derivative determinant, with a dated ledger of its ingredients", 2026 (`paper/paper.pdf`); `CITATION.cff` has the same in machine-readable form.
+To cite this work, cite the paper: Peter W. Murphy, "Class number one for positive definite binary quadratic forms by a derivative determinant, with a dated ledger of its ingredients", 2026 (`paper/paper.pdf`); `CITATION.cff` has the same in machine-readable form. The Zenodo record of this release (v1.0.0) has the DOI
+[10.5281/zenodo.24617031](https://doi.org/10.5281/zenodo.24617031).
