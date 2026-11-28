@@ -1,11 +1,11 @@
 18d8a3b189c21137e4dccc21aadabe88  .github/workflows/formalization.yml
 e2e544707cadbc741f2e874025e894c7  .gitignore
 e9fa94f9da580a9305b7ada587cf068d  .zenodo.json
-54ed9b119b3e2b42650c26df185379ef  CITATION.cff
+29596ebf4f8111f1d8efced3a6d004f7  CITATION.cff
 3b83ef96387f14655fc854ddc3c6bd57  LICENSE
 3b01a9809163e03f1376a92fc3fbb51f  LICENSING.md
 0611ba2ffa3c25565c6334df941fbf5c  NOTICE.md
-5cecfb6c07917d6be9406e5f0e04ca56  README.md
+dd45c9aeb31d6816ac7318d77ed4ba89  README.md
 00f6a1b7ac6f5e91e5abc3d2381456f1  formalization/CN1/Finite/Bridge.lean
 87124fc5f98a9bd56bb68a8633c5d368  formalization/CN1/Finite/Converse.lean
 729423b7c5c3dcc4fab0cd4fb4e977c9  formalization/CN1/Finite/Elementary.lean

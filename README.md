@@ -61,9 +61,13 @@ of this repository needs were NOT run in the record:
     lake exe cache get            # Lake first clones the nine packages at the pinned revisions; then the compiled Mathlib is fetched
     lake build +HIST1.Main +HIST1.Forms.Lagrange
 
-The workflow `.github/workflows/formalization.yml` is written to check the 77 files against `MD5SUMS.txt`, run
-these two commands from a clean checkout on a Linux runner and then check the axioms of the three targets; it has
-not been run at the time of writing. Whether the Mathlib cache still serves this commit and toolchain we did not test on the machine of record; without it Lake compiles
+The workflow `.github/workflows/formalization.yml` checks the 77 files against `MD5SUMS.txt`, runs these two
+commands from a clean checkout on a GitHub-hosted Linux runner and then checks the axioms of the three targets.
+Its run of 27 November 2026 on the initial commit of this repository (555e3554; run 46035509007) passed every
+step: the Mathlib cache was
+fetched in about two minutes, the build took 69 minutes, and each of the three targets was reported to depend on
+`propext`, `Classical.choice` and `Quot.sound` only. That run is not one of the checks described below: it used
+neither Comparator nor a second kernel. Without the cache Lake compiles
 Mathlib from source, which takes much longer (not measured by us). The second line names the two modules that hold the two forms of the
 theorem; every other module of the proof is imported by one of them.
 
