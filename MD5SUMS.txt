@@ -1,7 +1,7 @@
 18d8a3b189c21137e4dccc21aadabe88  .github/workflows/formalization.yml
 e2e544707cadbc741f2e874025e894c7  .gitignore
 e9fa94f9da580a9305b7ada587cf068d  .zenodo.json
-29596ebf4f8111f1d8efced3a6d004f7  CITATION.cff
+bbe228935e88cd537f722b10e6d3e216  CITATION.cff
 3b83ef96387f14655fc854ddc3c6bd57  LICENSE
 3b01a9809163e03f1376a92fc3fbb51f  LICENSING.md
 0611ba2ffa3c25565c6334df941fbf5c  NOTICE.md
